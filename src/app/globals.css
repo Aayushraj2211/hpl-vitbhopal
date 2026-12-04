@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-lime-accent: #C8F26B;
+  --color-ink: #0B0B0D;
+  --color-drag-blue: #1665FF;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0B0B0D;
+  color: #0B0B0D;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* Hide scrollbars on horizontal drag carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
