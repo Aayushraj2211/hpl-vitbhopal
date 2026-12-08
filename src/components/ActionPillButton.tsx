@@ -30,9 +30,13 @@ export function ActionPillButton({
       ? "bg-white text-[#0B0B0D] group-hover:bg-[#C8F26B]"
       : "bg-[#0B0B0D] text-white";
 
+  const isExternal = href.startsWith("http");
+
   return (
     <motion.a
       href={href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
       whileHover={{ scale: 1.03 }}
       whileTap={{ scale: 0.94 }}
       transition={{ type: "spring", stiffness: 420, damping: 26 }}

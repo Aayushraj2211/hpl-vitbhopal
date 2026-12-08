@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Hostel Premier League (HPL) | VIT Bhopal Inter-Hostel Sports League",
   description:
-    "Official hub for the Hostel Premier League (HPL) at VIT Bhopal University — live scores, house standings, announcements, team rosters, gallery, and registrations.",
+    "HPL is a structured multi-phase sports league integrating esports, racquet sports, athletics, strength events, court games, football, and cricket into one unified hostel championship system. Every month introduces a new competitive phase designed to build rivalry, participation, and campus sports culture.",
   keywords: [
     "Hostel Premier League",
     "HPL VIT Bhopal",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Hostel Premier League (HPL) | VIT Bhopal",
     description:
-      "VIT Bhopal's premier inter-hostel sports & esports championship. Track live standings, phase results, announcements, and register your house squad.",
+      "HPL is a structured multi-phase sports league integrating esports, racquet sports, athletics, strength events, court games, football, and cricket into one unified hostel championship system. Every month introduces a new competitive phase designed to build rivalry, participation, and campus sports culture.",
     url: "https://www.hplvitbhopal.site/",
     siteName: "Hostel Premier League — VIT Bhopal",
     type: "website",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Hostel Premier League (HPL) | VIT Bhopal",
     description:
-      "Inter-hostel sports & esports championship at VIT Bhopal University.",
+      "HPL is a structured multi-phase sports league integrating esports, racquet sports, athletics, strength events, court games, football, and cricket into one unified hostel championship system. Every month introduces a new competitive phase designed to build rivalry, participation, and campus sports culture.",
     images: [
       "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=85",
     ],

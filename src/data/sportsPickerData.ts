@@ -28,32 +28,38 @@ export const sportsPickerItems: SportPickerItem[] = [
     title: "HPL AUCTION [2nd Dec]",
     category: "Event",
     image: "/sports/hpl-auction.jpg",
-    galleryImages: buildGalleryPhotos("hpl-auction", "HPL AUCTION [2nd Dec]"),
+    galleryImages: [
+      {
+        src: "/sports/hpl-auction.jpg",
+        alt: "HPL Auction organizing team and captains at VIT Bhopal",
+      },
+      {
+        src: "/sports/hpl-auction-2.jpg",
+        alt: "HPL Auction hall moment 2",
+      },
+      {
+        src: "/sports/hpl-auction-3.jpg",
+        alt: "HPL Auction hall moment 3",
+      },
+    ],
   },
   {
     id: "badminton",
     title: "Badminton",
     category: "Sports",
     image: "/sports/badminton.jpg",
-    galleryImages: buildGalleryPhotos("badminton", "Badminton"),
-  },
-  {
-    id: "badminton-trials",
-    title: "Badminton Trials",
-    category: "Sports",
-    image: "/sports/badminton-trials.jpg",
     galleryImages: [
       {
-        src: "/sports/badminton-trials.jpg",
-        alt: "Badminton Trials player preparing to serve",
+        src: "/sports/badminton.jpg",
+        alt: "Badminton player preparing to serve",
       },
       {
-        src: "/sports/badminton-trials-2.jpg",
-        alt: "Badminton Trials indoor court action",
+        src: "/sports/badminton-2.jpg",
+        alt: "Badminton indoor court action",
       },
       {
-        src: "/sports/badminton-trials-3.jpg",
-        alt: "Badminton Trials sportsmanship handshake at the net",
+        src: "/sports/badminton-3.jpg",
+        alt: "Badminton sportsmanship handshake at the net",
       },
     ],
   },
@@ -66,6 +72,13 @@ export const sportsPickerItems: SportPickerItem[] = [
       { src: "/sports/basketball.jpg", alt: "Basketball match action 1" },
       { src: "/sports/basketball-2.jpg", alt: "Basketball match action 2" },
       { src: "/sports/basketball-3.jpg", alt: "Basketball match action 3" },
+      { src: "/sports/basketball-4.jpg", alt: "Basketball tip-off battle" },
+      {
+        src: "/sports/basketball-5.jpg",
+        alt: "Basketball drive past Harangi Jaguars and Kabini Lynx banners",
+      },
+      { src: "/sports/basketball-6.jpg", alt: "Basketball shot at the rim" },
+      { src: "/sports/basketball-7.jpg", alt: "Basketball contested layup finish" },
     ],
   },
   {
@@ -93,35 +106,100 @@ export const sportsPickerItems: SportPickerItem[] = [
     title: "Volleyball Trials",
     category: "Sports",
     image: "/sports/volleyball-trials.jpg",
-    galleryImages: buildGalleryPhotos("volleyball-trials", "Volleyball Trials"),
+    galleryImages: [
+      {
+        src: "/sports/volleyball-trials.jpg",
+        alt: "Volleyball Trials dig and rally action",
+      },
+      {
+        src: "/sports/volleyball-trials-2.jpg",
+        alt: "Volleyball Trials set in front of HPL banners",
+      },
+      {
+        src: "/sports/volleyball-trials-3.jpg",
+        alt: "Volleyball Trials spike and double block at the net",
+      },
+    ],
   },
   {
     id: "lawn-tennis-trials",
     title: "Lawn Tennis Trials",
     category: "Sports",
     image: "/sports/lawn-tennis-trials.jpg",
-    galleryImages: buildGalleryPhotos("lawn-tennis-trials", "Lawn Tennis Trials"),
+    galleryImages: [
+      {
+        src: "/sports/lawn-tennis-trials.jpg",
+        alt: "Lawn Tennis Trials forehand lunge under floodlights",
+      },
+      {
+        src: "/sports/lawn-tennis-trials-2.jpg",
+        alt: "Lawn Tennis Trials jump serve at night",
+      },
+      {
+        src: "/sports/lawn-tennis-trials-3.jpg",
+        alt: "Lawn Tennis Trials ball toss and serve preparation",
+      },
+    ],
   },
   {
     id: "pickleball-trials",
-    title: "Pickleball Trials",
+    title: "Pickleball",
     category: "Sports",
     image: "/sports/pickleball-trials.jpg",
-    galleryImages: buildGalleryPhotos("pickleball-trials", "Pickleball Trials"),
+    galleryImages: [
+      {
+        src: "/sports/pickleball-trials.jpg",
+        alt: "Pickleball forehand swing under court lights",
+      },
+      {
+        src: "/sports/pickleball-trials-2.jpg",
+        alt: "Pickleball handshake at the net",
+      },
+      {
+        src: "/sports/pickleball-trials-3.jpg",
+        alt: "Pickleball backhand lunge return",
+      },
+    ],
   },
   {
     id: "gully-cricket",
     title: "Gully Cricket",
     category: "Sports",
     image: "/sports/gully-cricket.jpg",
-    galleryImages: buildGalleryPhotos("gully-cricket", "Gully Cricket"),
+    galleryImages: [
+      {
+        src: "/sports/gully-cricket.jpg",
+        alt: "Gully Cricket batsman ready at the crease with HPL banner",
+      },
+      {
+        src: "/sports/gully-cricket-2.jpg",
+        alt: "Gully Cricket bowler mid-air delivery at VIT Bhopal",
+      },
+      {
+        src: "/sports/gully-cricket-3.jpg",
+        alt: "Gully Cricket clean bowled wicket action",
+      },
+    ],
   },
   {
     id: "cube-solving",
     title: "Cube Solving",
     category: "Sports",
     image: "/sports/cube-solving.jpg",
-    galleryImages: buildGalleryPhotos("cube-solving", "Cube Solving"),
+    galleryImages: [
+      {
+        src: "/sports/cube-solving.jpg",
+        alt: "Cube Solving competitor mid-solve at timer station",
+      },
+      {
+        src: "/sports/cube-solving-2.jpg",
+        alt: "Cube Solving close-up in front of HPL Cube banner",
+      },
+      {
+        src: "/sports/cube-solving-3.jpg",
+        alt: "Cube Solving speedcuber with live timer",
+      },
+    ],
   },
   {
     id: "bgmi",
@@ -151,27 +229,83 @@ export const sportsPickerItems: SportPickerItem[] = [
     title: "Valorant",
     category: "Esports",
     image: "/sports/valorant.jpg",
-    galleryImages: buildGalleryPhotos("valorant", "Valorant"),
+    galleryImages: [
+      {
+        src: "/sports/valorant.jpg",
+        alt: "Valorant Ken Cheetahs vs Kabini Lynx OpTic map veto broadcast",
+      },
+      {
+        src: "/sports/valorant-2.jpg",
+        alt: "Valorant LAN hall squad lineup",
+      },
+      {
+        src: "/sports/valorant-3.jpg",
+        alt: "Valorant live match action on gaming laptops",
+      },
+    ],
   },
   {
     id: "call-of-duty",
     title: "Call of Duty [Esports]",
     category: "Esports",
     image: "/sports/call-of-duty.jpg",
-    galleryImages: buildGalleryPhotos("call-of-duty", "Call of Duty [Esports]"),
+    galleryImages: [
+      {
+        src: "/sports/call-of-duty.jpg",
+        alt: "Call of Duty Mobile squad competing in esports hall",
+      },
+      {
+        src: "/sports/call-of-duty-2.jpg",
+        alt: "Call of Duty Mobile players during match round",
+      },
+      {
+        src: "/sports/call-of-duty-3.jpg",
+        alt: "Call of Duty Mobile Multiplayer lobby screen",
+      },
+    ],
   },
   {
     id: "fifa",
     title: "FIFA",
     category: "Esports",
     image: "/sports/fifa.jpg",
-    galleryImages: buildGalleryPhotos("fifa", "FIFA"),
+    galleryImages: [
+      {
+        src: "/sports/fifa.jpg",
+        alt: "FIFA penalty shootout match action",
+      },
+      {
+        src: "/sports/fifa-2.jpg",
+        alt: "FIFA player focused during tournament round",
+      },
+      {
+        src: "/sports/fifa-3.jpg",
+        alt: "EA Sports FC Mobile tournament match screen",
+      },
+      {
+        src: "/sports/fifa-4.jpg",
+        alt: "FIFA competitor playing EA Sports FC Mobile",
+      },
+    ],
   },
   {
     id: "tekken-trials",
     title: "Tekken Trials [Esports]",
     category: "Esports",
     image: "/sports/tekken-trials.jpg",
-    galleryImages: buildGalleryPhotos("tekken-trials", "Tekken Trials [Esports]"),
+    galleryImages: [
+      {
+        src: "/sports/tekken-trials.jpg",
+        alt: "Tekken Trials match projected on hall screen",
+      },
+      {
+        src: "/sports/tekken-trials-2.jpg",
+        alt: "Tekken Trials character select with controller",
+      },
+      {
+        src: "/sports/tekken-trials-3.jpg",
+        alt: "Tekken Trials competitors at gaming stations",
+      },
+    ],
   },
 ];

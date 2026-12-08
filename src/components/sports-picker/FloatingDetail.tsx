@@ -192,7 +192,7 @@ export function FloatingDetail({
             </div>
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="no-scrollbar mt-5 grid max-h-[380px] grid-cols-2 gap-3 overflow-y-auto pr-1">
             {photos.map((photo, idx) => {
               const isCurrent = idx === activePhotoIndex;
               return (

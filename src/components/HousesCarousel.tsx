@@ -52,28 +52,6 @@ export function HousesCarousel() {
 
   return (
     <div className="relative z-20 -mt-10 md:-mt-12 rounded-t-[32px] md:rounded-t-[40px] bg-white pt-10 md:pt-14 pb-10">
-      {/* Signature centered notched tab rising from the white sheet */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-[22px] left-1/2 -translate-x-1/2 flex flex-col items-center"
-      >
-        <svg
-          width="240"
-          height="24"
-          viewBox="0 0 240 24"
-          fill="none"
-          className="block"
-        >
-          <path
-            d="M0 24C44 24 58 2 120 2C182 2 196 24 240 24H0Z"
-            fill="#FFFFFF"
-          />
-        </svg>
-        <span className="-mt-[17px] text-[10px] font-medium tracking-wide text-neutral-500">
-          scroll down
-        </span>
-      </div>
-
       {/* Section Header */}
       <section
         id="houses"

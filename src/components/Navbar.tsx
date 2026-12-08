@@ -96,7 +96,11 @@ export function Navbar() {
           >
             Register
           </motion.a>
-          <ActionPillButton label="Live Scores" href="#results" variant="white" />
+          <ActionPillButton
+            label="Live Scores"
+            href="https://hpl-match-center.onrender.com/#/matches"
+            variant="white"
+          />
         </div>
 
         {/* Mobile / tablet toggle */}
@@ -148,7 +152,7 @@ export function Navbar() {
               </a>
               <ActionPillButton
                 label="Live Scores"
-                href="#results"
+                href="https://hpl-match-center.onrender.com/#/matches"
                 variant="white"
               />
             </div>

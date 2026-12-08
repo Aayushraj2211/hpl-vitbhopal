@@ -91,12 +91,12 @@ export const hplData = {
   ],
 
   hero: {
-    eyebrow: "VIT Bhopal • Season [2026]",
+    eyebrow: "VIT Bhopal",
     titleLine1: "HOSTEL",
     titleHighlight: "PREMIER",
     titleLine2End: "LEAGUE",
     description:
-      "VIT Bhopal's multi-phase inter-hostel sports & esports championship — seven houses, eight phases, one trophy.",
+      "HPL is a structured multi-phase sports league integrating esports, racquet sports, athletics, strength events, court games, football, and cricket into one unified hostel championship system. Every month introduces a new competitive phase designed to build rivalry, participation, and campus sports culture.",
     /** Target date for the live hero countdown (Placeholder: update to exact next match timestamp) */
     nextMatchIso: "2026-12-06T03:50:00+05:30",
     matchDateLabel: "Dec 6, 2026 [Placeholder]",
@@ -212,12 +212,12 @@ export const hplData = {
       "HPL is a structured multi-phase sports league integrating esports, racquet sports, athletics, strength events, court games, football, and cricket into one unified hostel championship system. Every month introduces a new competitive phase designed to build rivalry, participation, and campus sports culture.",
     col2Title: "Season Overview",
     col2Body:
-      "Eight structured competitive phases spread across the academic year — bringing together seven hostel houses across outdoor field sports, indoor courts, strength challenges, and competitive esports.",
+      "Two structured competitive phases spread across the academic year — bringing together seven hostel houses across outdoor field sports, indoor courts, strength challenges, and competitive esports.",
     overviewStats: [
-      { value: "8", label: "Competition Phases" },
+      { value: "2", label: "Championship Phases" },
       { value: "30+", label: "Games & Events" },
-      { value: "1000+", label: "Participants" },
-      { value: "275", label: "Maximum Points" },
+      { value: "3000+", label: "Participants" },
+      { value: "100K+", label: "Engagement & Audience" },
     ],
   },
 

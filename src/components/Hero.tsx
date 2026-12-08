@@ -53,7 +53,7 @@ export function Hero() {
               <span>{hplData.hero.titleLine2End}</span>
             </span>
           </h1>
-          <p className="mt-5 max-w-lg text-sm sm:text-base leading-relaxed text-white/75">
+          <p className="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-white/75">
             {hplData.hero.description}
           </p>
         </motion.div>
