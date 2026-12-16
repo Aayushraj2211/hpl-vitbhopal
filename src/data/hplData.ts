@@ -19,6 +19,10 @@ export interface SponsorItem {
   name: string;
   role: string;
   badgeText: string;
+  logo?: string;
+  logoAlt?: string;
+  invertOnLight?: boolean;
+  roundedLogo?: boolean;
 }
 
 export interface HouseStanding {
@@ -31,18 +35,18 @@ export interface HouseStanding {
 export interface PhaseResult {
   id: string;
   category:
-    | "Badminton"
-    | "Table Tennis"
-    | "Chess"
-    | "Cube Solving"
-    | "Carrom"
-    | "FIFA"
-    | "Free Fire"
-    | "BGMI"
-    | "Valorant"
-    | "Gully Cricket"
-    | "Basketball"
-    | "Mini Soccer";
+  | "Badminton"
+  | "Table Tennis"
+  | "Chess"
+  | "Cube Solving"
+  | "Carrom"
+  | "FIFA"
+  | "Free Fire"
+  | "BGMI"
+  | "Valorant"
+  | "Gully Cricket"
+  | "Basketball"
+  | "Mini Soccer";
   event: string;
   winnerNames: string;
   winnerHouseAndReg: string;
@@ -86,6 +90,7 @@ export interface LeaderMember {
   initials: string;
   badge: string;
   role: string;
+  tagline?: string;
   bio: string;
   group: "leadership" | "hac";
   featured?: boolean;
@@ -206,14 +211,20 @@ export const hplData = {
       {
         id: "vit-bhopal",
         name: "VIT BHOPAL SPORTS",
-        role: "[Sponsor / Organizer Logo Placeholder]",
+        role: "Host University",
         badgeText: "HOST UNIVERSITY",
+        logo: "/images/vit-bhopal-logo.png",
+        logoAlt: "VIT Bhopal University logo",
+        invertOnLight: true,
       },
       {
         id: "hpl-council",
-        name: "HPL ORGANIZING COUNCIL",
-        role: "[Title Sponsor Logo Placeholder]",
+        name: "HOSTEL ADMINISTRATION COUNCIL",
+        role: "Official League Partner",
         badgeText: "OFFICIAL PARTNER",
+        logo: "/images/hpl-logo.jpg",
+        logoAlt: "Hostel Premier League (HPL) official logo",
+        roundedLogo: true,
       },
     ] as SponsorItem[],
   },
@@ -729,6 +740,7 @@ export const hplData = {
         initials: "GV",
         badge: "CHANCELLOR",
         role: "Founder & Chancellor • VIT University",
+        tagline: "Shaping VIT's global excellence.",
         bio: "Founder of Vellore Engineering College in 1984 and visionary leader behind the transformation of VIT into a globally recognized institution for education, innovation, research, and student excellence.",
         group: "leadership",
         featured: true,
@@ -740,6 +752,7 @@ export const hplData = {
         initials: "SV",
         badge: "VICE PRESIDENT",
         role: "Vice President • VIT University",
+        tagline: "Driving global VIT collaborations.",
         bio: "Leading international academic collaborations, innovation-driven education systems, and strategic development initiatives across VIT institutions.",
         group: "leadership",
         photo: "/images/leaders/dr-sankar-viswanathan.jpg",
@@ -750,6 +763,7 @@ export const hplData = {
         initials: "KV",
         badge: "ASSISTANT VICE PRESIDENT",
         role: "Assistant Vice President • VIT University",
+        tagline: "Advancing next-gen VIT leadership.",
         bio: "Advancing next-generation educational leadership and strengthening the global academic and research ecosystem established at VIT.",
         group: "leadership",
         photo: "/images/leaders/ms-kadhambari-viswanathan.jpg",
@@ -760,6 +774,7 @@ export const hplData = {
         initials: "SM",
         badge: "VICE CHANCELLOR",
         role: "Vice-Chancellor • VIT Bhopal University",
+        tagline: "Guiding strategy and growth.",
         bio: "Academic leader with extensive experience in university administration, institutional strategy, management education, and organizational transformation.",
         group: "leadership",
         photo: "/images/leaders/prof-satish-kumar-modh.jpg",
@@ -770,6 +785,7 @@ export const hplData = {
         initials: "TS",
         badge: "PRO VICE CHANCELLOR",
         role: "Pro Vice-Chancellor • VIT Bhopal University",
+        tagline: "Leading research and operations.",
         bio: "Research scholar and academic administrator with expertise in biological sciences, research development, institutional operations, and academic leadership.",
         group: "leadership",
         photo: "/images/leaders/prof-t-b-sridharan.jpg",
@@ -780,6 +796,7 @@ export const hplData = {
         initials: "GP",
         badge: "ACTING REGISTRAR",
         role: "Acting Registrar • VIT Bhopal University",
+        tagline: "Overseeing governance and admin.",
         bio: "Senior administrative professional with extensive expertise in human resource management, legal administration, institutional governance, and university operations.",
         group: "leadership",
         photo: "/images/leaders/dr-gyaan-prakash.jpg",
@@ -790,6 +807,7 @@ export const hplData = {
         initials: "PS",
         badge: "CHAIRPERSON",
         role: "Hostel Administrative Council Chairperson",
+        tagline: "Leading hostel welfare and policy.",
         bio: "Leading the Hostel Administrative Council with authority over hostel governance, policy direction, student welfare, and coordination between residential services and university administration.",
         group: "leadership",
         photo: "/images/leaders/dr-prabakar-s.jpg",
@@ -800,6 +818,7 @@ export const hplData = {
         initials: "JS",
         badge: "HAC MEMBER SECRETARY",
         role: "SBET • Member Secretary (MS)",
+        tagline: "Coordinating hostel operations.",
         bio: "Supervising hostel administration coordination, institutional activity governance, and operational support systems across all hostels.",
         group: "hac",
         photo: "/images/leaders/dr-jastin-samuel-r.jpg",
@@ -810,6 +829,7 @@ export const hplData = {
         initials: "NC",
         badge: "HAC MEMBER SECRETARY",
         role: "SASL-Maths • Member Secretary (MS)",
+        tagline: "Supporting student hostel life.",
         bio: "Supporting student activity management, hostel governance, academic coordination, and institutional supervision for all hostels.",
         group: "hac",
         photo: "/images/leaders/dr-neha-choubey.jpg",
@@ -820,6 +840,7 @@ export const hplData = {
         initials: "PS",
         badge: "OBSERVER",
         role: "Hostel Administrative Council Observer",
+        tagline: "Supporting council policy review.",
         bio: "Appointed as an observer for the Hostel Administrative Council, supporting governance review, policy oversight, and coordination between university and hostel administration.",
         group: "hac",
         photo: "/images/leaders/dr-poonkuntran-s.jpg",
@@ -830,6 +851,7 @@ export const hplData = {
         initials: "AS",
         badge: "OBSERVER",
         role: "Hostel Administrative Council Observer",
+        tagline: "Overseeing hostel welfare policy.",
         bio: "Appointed as an observer for the Hostel Administrative Council, contributing to oversight of student welfare, hostel policy, and council coordination.",
         group: "hac",
         photo: "/images/leaders/dr-anant-kant-shukla.jpg",
@@ -840,6 +862,7 @@ export const hplData = {
         initials: "AI",
         badge: "FR SPORTS",
         role: "Faculty Mentor • FR Sports",
+        tagline: "Mentoring HPL tournament delivery.",
         bio: "Supervising the complete operational framework of Hostel Premier League, including leadership coordination, championship execution, sports discipline systems, tournament governance, and large-scale event management standards.",
         group: "hac",
         photo: "/images/leaders/dr-abhishek-israel.jpg",
@@ -895,8 +918,42 @@ export const hplData = {
     phone: "7869315910 | 7024240871 | 7024240862",
     phones: ["7869315910", "7024240871", "7024240862"],
     location: "VIT Bhopal University, Kothri Kalan, Sehore, MP 466114",
-    instagram: "https://www.instagram.com/",
+    instagram: "https://www.instagram.com/hpl.vitbhopal?igsh=MWFpYWg2czE5aDNpcQ==",
+    instagramHandle: "@hpl.vitbhopal",
     youtube: "https://www.youtube.com/",
     website: "https://www.hplvitbhopal.site/",
+  },
+
+  ourSponsors: {
+    title: "OUR SPONSORS",
+    subtitle:
+      "Official food, beverage, and hospitality partners supporting Hostel Premier League.",
+    badge: "Season Partners",
+    items: [
+      {
+        id: "sp-dominos",
+        name: "Domino's Pizza",
+        logo: "/images/sponsors/dominos.png",
+        alt: "Domino's Pizza official sponsor logo",
+      },
+      {
+        id: "sp-belgian-waffle",
+        name: "The Belgian Waffle Co.",
+        logo: "/images/sponsors/belgian-waffle.png",
+        alt: "The Belgian Waffle Co. official sponsor logo",
+      },
+      {
+        id: "sp-baskin-robbins",
+        name: "Baskin Robbins",
+        logo: "/images/sponsors/baskin-robbins.png",
+        alt: "Baskin Robbins official sponsor logo",
+      },
+      {
+        id: "sp-sanjay-juice",
+        name: "Sanjay Juice Centre",
+        logo: "/images/sponsors/sanjay-juice.png",
+        alt: "Sanjay Juice Centre (SKC Fruit Company) official sponsor logo",
+      },
+    ],
   },
 };

@@ -11,6 +11,7 @@ export interface SpotlightTeamRecord {
   email?: string;
   phone?: string;
   quote?: string;
+  tagline?: string;
   hostel?: string;
   batch?: string;
   socials?: {
@@ -40,6 +41,7 @@ export const spotlightTeamData: SpotlightTeamRecord[] = [
     "displayOrder": 2,
     "name": "Divyansh",
     "role": "Hostel Strategic Lead",
+    "tagline": "Steering hostel house strategy.",
     "wing": "Hostel Strategic",
     "wings": [
       "Hostel Strategic"
@@ -58,6 +60,7 @@ export const spotlightTeamData: SpotlightTeamRecord[] = [
     "displayOrder": 3,
     "name": "Eshaani Sharma",
     "role": "Technical Team Lead",
+    "tagline": "Powering HPL tech and platform.",
     "wing": "Technical",
     "wings": [
       "Technical"
@@ -76,6 +79,7 @@ export const spotlightTeamData: SpotlightTeamRecord[] = [
     "displayOrder": 4,
     "name": "Aayush Raj",
     "role": "Technical Team Lead",
+    "tagline": "Running live scoring & streams.",
     "wing": "Technical",
     "wings": [
       "Live Scoring",
@@ -95,6 +99,7 @@ export const spotlightTeamData: SpotlightTeamRecord[] = [
     "displayOrder": 5,
     "name": "Pragalbha Padhy",
     "role": "Design Team Lead",
+    "tagline": "Crafting league design identity.",
     "wing": "Design",
     "wings": [
       "Design"
@@ -110,6 +115,7 @@ export const spotlightTeamData: SpotlightTeamRecord[] = [
     "displayOrder": 6,
     "name": "Rishabh Kapoor",
     "role": "Volunteer Team Lead",
+    "tagline": "Leading matchday volunteer ops.",
     "wing": "Volunteer",
     "wings": [
       "Volunteer"
@@ -125,6 +131,7 @@ export const spotlightTeamData: SpotlightTeamRecord[] = [
     "displayOrder": 7,
     "name": "Manvi",
     "role": "Coordinator Team Lead",
+    "tagline": "Managing event flow & fixtures.",
     "wing": "Coordinator",
     "wings": [
       "Coordinator"
@@ -140,6 +147,7 @@ export const spotlightTeamData: SpotlightTeamRecord[] = [
     "displayOrder": 8,
     "name": "Upendra Gupta",
     "role": "Coordinator Team Lead",
+    "tagline": "Coordinating venues & logistics.",
     "wing": "Coordinator",
     "wings": [
       "Coordinator"
@@ -155,6 +163,7 @@ export const spotlightTeamData: SpotlightTeamRecord[] = [
     "displayOrder": 9,
     "name": "Rohan Tripathy",
     "role": "Social Media Team Lead",
+    "tagline": "Driving HPL social & buzz.",
     "wing": "Social Media Team",
     "wings": [
       "Social Media Team"
@@ -170,6 +179,7 @@ export const spotlightTeamData: SpotlightTeamRecord[] = [
     "displayOrder": 10,
     "name": "Abhay Singh",
     "role": "Media Team Lead",
+    "tagline": "Capturing matchday highlights.",
     "wing": "Media",
     "wings": [
       "Media"

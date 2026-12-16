@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { hplData } from "@/data/hplData";
 import { ActionPillButton } from "./ActionPillButton";
 import { HplCrest } from "./Navbar";
@@ -72,6 +72,17 @@ export function Footer() {
                 <li className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C8F26B]" />
                   <span>{hplData.contact.location}</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-[#C8F26B]" />
+                  <a
+                    href={hplData.contact.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-[#C8F26B]"
+                  >
+                    {hplData.contact.instagramHandle}
+                  </a>
                 </li>
               </ul>
             </div>

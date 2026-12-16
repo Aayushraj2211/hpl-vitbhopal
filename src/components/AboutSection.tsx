@@ -21,17 +21,33 @@ export function AboutSection() {
                 whileHover={{ y: -3, scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 380, damping: 26 }}
-                className="flex min-w-[210px] flex-col items-center justify-center rounded-[22px] border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#17181E] px-8 py-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer transition-colors"
+                className="flex min-w-[260px] sm:min-w-[290px] items-center justify-center gap-4 rounded-[22px] border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#17181E] px-6 py-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer transition-colors"
               >
-                <span className="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
-                  {sponsor.badgeText}
-                </span>
-                <span className="font-display mt-1 text-xl tracking-wide text-[#0B0B0D] dark:text-white">
-                  {sponsor.name}
-                </span>
-                <span className="mt-0.5 text-[10px] text-neutral-400 dark:text-neutral-500">
-                  {sponsor.role}
-                </span>
+                {sponsor.logo && (
+                  <img
+                    src={sponsor.logo}
+                    alt={sponsor.logoAlt ?? sponsor.name}
+                    draggable={false}
+                    className={
+                      sponsor.roundedLogo
+                        ? "h-12 w-12 shrink-0 rounded-full border border-[#C9A24A]/60 object-cover shadow-sm"
+                        : `h-11 w-auto max-w-[116px] shrink-0 object-contain ${
+                            sponsor.invertOnLight ? "invert dark:invert-0" : ""
+                          }`
+                    }
+                  />
+                )}
+                <div className="text-left">
+                  <span className="block text-[10px] font-semibold uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+                    {sponsor.badgeText}
+                  </span>
+                  <span className="font-display mt-0.5 block text-lg sm:text-xl tracking-wide text-[#0B0B0D] dark:text-white leading-tight">
+                    {sponsor.name}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] text-neutral-500 dark:text-neutral-400">
+                    {sponsor.role}
+                  </span>
+                </div>
               </motion.div>
             ))}
           </div>

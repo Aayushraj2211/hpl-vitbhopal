@@ -197,6 +197,11 @@ function CoreLeadCard({
         <p className="mt-0.5 text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
           {member.role}
         </p>
+        {member.tagline && (
+          <p className="mt-1 text-[11px] text-neutral-600 dark:text-neutral-300 leading-snug">
+            {member.tagline}
+          </p>
+        )}
       </div>
     </motion.article>
   );
