@@ -17,7 +17,7 @@ export function Hero() {
     <section
       id="home"
       ref={containerRef}
-      className="relative flex min-h-[78vh] md:min-h-[84vh] flex-col justify-center overflow-hidden bg-[#0B0B0D] pt-28 pb-24"
+      className="relative flex min-h-[72vh] sm:min-h-[78vh] md:min-h-[84vh] flex-col justify-center overflow-hidden bg-[#0B0B0D] pt-24 sm:pt-28 pb-20 sm:pb-24"
     >
       {/* Parallax sports hero photography */}
       <motion.div
@@ -44,7 +44,7 @@ export function Hero() {
           <p className="mb-2 text-xs sm:text-sm font-medium tracking-wide text-white/85">
             {hplData.hero.eyebrow}
           </p>
-          <h1 className="font-display uppercase text-white text-[clamp(2.9rem,9.2vw,7.8rem)] leading-[0.89]">
+          <h1 className="font-display uppercase text-white text-[clamp(2.45rem,10.2vw,7.8rem)] leading-[0.89]">
             <span className="block">{hplData.hero.titleLine1}</span>
             <span className="block">
               <span className="text-[#C8F26B]">

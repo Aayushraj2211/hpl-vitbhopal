@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { GallerySection } from "@/components/GallerySection";
 import { Hero } from "@/components/Hero";
 import { HousesCarousel } from "@/components/HousesCarousel";
+import { LeadersSection } from "@/components/LeadersSection";
 import { Navbar } from "@/components/Navbar";
 import { RegistrationBanner } from "@/components/RegistrationBanner";
 import { ResultsSection } from "@/components/ResultsSection";
@@ -11,7 +12,7 @@ import { TeamSection } from "@/components/TeamSection";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white dark:bg-[#0F1014] transition-colors duration-300">
       <Navbar />
       <Hero />
       <HousesCarousel />
@@ -20,6 +21,7 @@ export default function HomePage() {
       <AnnouncementsSection />
       <RegistrationBanner />
       <GallerySection />
+      <LeadersSection />
       <TeamSection />
       <Footer />
     </main>

@@ -21,7 +21,7 @@ export function CategoryMenu({ active, onSelect }: CategoryMenuProps) {
   return (
     <nav
       aria-label="Filter sports by category"
-      className="flex flex-row gap-3 md:flex-col md:gap-2.5"
+      className="flex flex-row flex-wrap gap-1.5 sm:gap-3 md:flex-col md:gap-2.5"
     >
       {CATEGORIES.map((cat) => {
         const isActive = active === cat.key;
@@ -31,7 +31,7 @@ export function CategoryMenu({ active, onSelect }: CategoryMenuProps) {
             type="button"
             onClick={() => onSelect(cat.key)}
             aria-pressed={isActive}
-            className={`group relative flex items-center gap-2.5 text-left text-[11px] font-bold uppercase tracking-[0.2em] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent rounded px-1.5 py-1 ${
+            className={`group relative flex items-center gap-2 md:gap-2.5 text-left text-[11px] font-bold uppercase tracking-[0.14em] md:tracking-[0.2em] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent rounded px-1.5 py-1 ${
               isActive ? "text-lime-accent" : "text-white/45 hover:text-white/85"
             }`}
           >

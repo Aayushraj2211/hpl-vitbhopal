@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="rounded-t-[32px] md:rounded-t-[40px] bg-[#0B0B0D] text-white pt-16 pb-10"
+      className="rounded-t-[32px] md:rounded-t-[40px] bg-[#0B0B0D] dark:border-t dark:border-white/10 text-white pt-16 pb-10"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -48,11 +48,26 @@ export function Footer() {
               <ul className="mt-4 space-y-3.5 text-xs sm:text-sm text-white/80">
                 <li className="flex items-start gap-2.5">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C8F26B]" />
-                  <span>{hplData.contact.email}</span>
+                  <a
+                    href={`mailto:${hplData.contact.email}`}
+                    className="transition-colors hover:text-[#C8F26B]"
+                  >
+                    {hplData.contact.email}
+                  </a>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#C8F26B]" />
-                  <span>{hplData.contact.phone}</span>
+                  <div className="flex flex-col gap-1">
+                    {hplData.contact.phones.map((num) => (
+                      <a
+                        key={num}
+                        href={`tel:+91${num}`}
+                        className="w-fit tabular-nums transition-colors hover:text-[#C8F26B]"
+                      >
+                        {num}
+                      </a>
+                    ))}
+                  </div>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C8F26B]" />

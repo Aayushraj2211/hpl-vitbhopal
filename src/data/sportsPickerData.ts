@@ -41,6 +41,18 @@ export const sportsPickerItems: SportPickerItem[] = [
         src: "/sports/hpl-auction-3.jpg",
         alt: "HPL Auction hall moment 3",
       },
+      {
+        src: "/sports/hpl-auction-4.jpg",
+        alt: "HPL Auction hall overview with all seven River House tables and banners",
+      },
+      {
+        src: "/sports/hpl-auction-5.jpg",
+        alt: "Ken Cheetahs captains raising their bidding paddle during HPL Auction",
+      },
+      {
+        src: "/sports/hpl-auction-6.jpg",
+        alt: "Shimsha Panthers table strategizing with laptops during HPL Auction",
+      },
     ],
   },
   {
@@ -79,6 +91,34 @@ export const sportsPickerItems: SportPickerItem[] = [
       },
       { src: "/sports/basketball-6.jpg", alt: "Basketball shot at the rim" },
       { src: "/sports/basketball-7.jpg", alt: "Basketball contested layup finish" },
+    ],
+  },
+  {
+    id: "football",
+    title: "Football",
+    category: "Sports",
+    image: "/sports/football.jpg",
+    galleryImages: [
+      {
+        src: "/sports/football.jpg",
+        alt: "HPL Football night match dribble under floodlights",
+      },
+      {
+        src: "/sports/football-2.jpg",
+        alt: "HPL Football teams holding Hostel Premier League banner under night floodlights",
+      },
+      {
+        src: "/sports/football-3.jpg",
+        alt: "HPL Football striker framed beneath glowing stadium floodlights",
+      },
+      {
+        src: "/sports/football-4.jpg",
+        alt: "HPL Football sprint duel down the wing under floodlights",
+      },
+      {
+        src: "/sports/football-5.jpg",
+        alt: "HPL Football midfielder tracking the play during night match",
+      },
     ],
   },
   {
@@ -198,6 +238,34 @@ export const sportsPickerItems: SportPickerItem[] = [
       {
         src: "/sports/cube-solving-3.jpg",
         alt: "Cube Solving speedcuber with live timer",
+      },
+    ],
+  },
+  {
+    id: "fitness",
+    title: "Fitness",
+    category: "Sports",
+    image: "/sports/fitness-3.jpg",
+    galleryImages: [
+      {
+        src: "/sports/fitness.jpg",
+        alt: "HPL Fitness weighted squat competition under the tent with spotters",
+      },
+      {
+        src: "/sports/fitness-2.jpg",
+        alt: "HPL Fitness barbell squat lift preparation",
+      },
+      {
+        src: "/sports/fitness-3.jpg",
+        alt: "HPL Fitness barbell bench press attempt with spotter",
+      },
+      {
+        src: "/sports/fitness-4.jpg",
+        alt: "HPL Fitness girls arm wrestling match with spectators",
+      },
+      {
+        src: "/sports/fitness-5.jpg",
+        alt: "HPL Fitness boys arm wrestling showdown surrounded by crowd",
       },
     ],
   },

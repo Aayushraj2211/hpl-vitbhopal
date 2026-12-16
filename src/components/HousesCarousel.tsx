@@ -51,17 +51,17 @@ export function HousesCarousel() {
   );
 
   return (
-    <div className="relative z-20 -mt-10 md:-mt-12 rounded-t-[32px] md:rounded-t-[40px] bg-white pt-10 md:pt-14 pb-10">
+    <div className="relative z-20 -mt-10 md:-mt-12 rounded-t-[32px] md:rounded-t-[40px] bg-white dark:bg-[#0F1014] dark:border-t dark:border-white/10 pt-10 md:pt-14 pb-10 transition-colors duration-300">
       {/* Section Header */}
       <section
         id="houses"
         className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10 pt-6"
       >
         <Reveal className="text-center">
-          <h2 className="font-display text-4xl sm:text-5xl md:text-[56px] uppercase text-[#0B0B0D] leading-none">
+          <h2 className="font-display text-4xl sm:text-5xl md:text-[56px] uppercase text-[#0B0B0D] dark:text-white leading-none">
             {hplData.housesSection.title}
           </h2>
-          <p className="mx-auto mt-3 max-w-md text-xs sm:text-[13px] leading-relaxed text-neutral-500">
+          <p className="mx-auto mt-3 max-w-md text-xs sm:text-[13px] leading-relaxed text-neutral-500 dark:text-neutral-400">
             {hplData.housesSection.subtitle}
           </p>
         </Reveal>
@@ -74,7 +74,7 @@ export function HousesCarousel() {
             whileTap={{ scale: 0.9 }}
             onClick={() => nudgeScroll(-1)}
             aria-label="Scroll houses left"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#0B0B0D] shadow-sm hover:border-[#0B0B0D] cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 dark:border-white/15 bg-white dark:bg-[#17181E] text-[#0B0B0D] dark:text-white shadow-sm hover:border-[#0B0B0D] dark:hover:border-[#C8F26B] cursor-pointer transition-colors"
           >
             <ChevronLeft className="h-4 w-4" />
           </motion.button>
@@ -84,7 +84,7 @@ export function HousesCarousel() {
             whileTap={{ scale: 0.9 }}
             onClick={() => nudgeScroll(1)}
             aria-label="Scroll houses right"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#0B0B0D] shadow-sm hover:border-[#0B0B0D] cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 dark:border-white/15 bg-white dark:bg-[#17181E] text-[#0B0B0D] dark:text-white shadow-sm hover:border-[#0B0B0D] dark:hover:border-[#C8F26B] cursor-pointer transition-colors"
           >
             <ChevronRight className="h-4 w-4" />
           </motion.button>
@@ -201,7 +201,7 @@ export function HousesCarousel() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="mx-auto mt-2 flex max-w-xl items-center justify-between gap-4 rounded-full border border-neutral-200 bg-[#0B0B0D] px-5 py-2.5 text-xs text-white shadow-lg"
+            className="mx-4 sm:mx-auto mt-2 flex max-w-xl flex-wrap items-center justify-between gap-2.5 sm:gap-4 rounded-2xl sm:rounded-full border border-neutral-200 dark:border-white/15 bg-[#0B0B0D] dark:bg-[#17181E] px-4 py-3 sm:px-5 sm:py-2.5 text-xs text-white shadow-lg"
           >
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="h-2 w-2 rounded-full bg-[#C8F26B]" />

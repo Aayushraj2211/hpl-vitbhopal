@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import type { SportPickerItem } from "@/data/sportsPickerData";
 
@@ -35,7 +35,9 @@ export function FloatingDetail({
 
   // Focus trap + Escape / Arrow navigation inside photo gallery modal
   useEffect(() => {
-    backButtonRef.current?.focus();
+    const rafId = window.requestAnimationFrame(() => {
+      backButtonRef.current?.focus({ preventScroll: true });
+    });
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -76,7 +78,10 @@ export function FloatingDetail({
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [onClose, stepPhoto]);
 
   return (
@@ -88,82 +93,92 @@ export function FloatingDetail({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
+      transition={{ duration: 0.22, ease: "easeOut" }}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-ink/85 backdrop-blur-md p-0 md:p-8"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 sm:p-6 md:p-8"
     >
-      {/* Bottom sheet on mobile, centered floating gallery on desktop */}
+      {/* Centered compact lightbox on mobile, split floating gallery on desktop */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[92vh] w-full max-w-[1060px] flex-col md:flex-row items-center gap-6 md:gap-10 overflow-y-auto md:overflow-visible rounded-t-[28px] md:rounded-none border-t border-white/15 md:border-none bg-ink md:bg-transparent p-6 pb-8 md:p-0"
+        className="no-scrollbar relative flex max-h-[90dvh] w-full max-w-[460px] md:max-w-[1060px] flex-col md:flex-row items-center gap-3.5 sm:gap-5 md:gap-10 overflow-y-auto md:overflow-visible rounded-[24px] md:rounded-none border border-white/15 md:border-none bg-ink md:bg-transparent p-3.5 sm:p-5 md:p-0 shadow-2xl md:shadow-none"
       >
         {/* Left-Center: Floating Card hugging the active photo cleanly */}
-        <div className="relative flex w-full max-w-[320px] sm:max-w-[380px] md:max-w-[440px] shrink-0 flex-col items-center">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-6 h-24 w-4/5 rounded-full bg-lime-accent/30 blur-3xl"
-          />
-
+        <div className="relative flex w-full md:max-w-[440px] shrink-0 flex-col items-center">
           <motion.div
             layoutId={reducedMotion ? undefined : `sport-strip-card-${item.id}`}
-            transition={{ type: "spring", stiffness: 220, damping: 26 }}
-            className="w-full"
+            transition={{
+              layout: {
+                type: "spring",
+                stiffness: 300,
+                damping: 30,
+                mass: 0.85,
+              },
+            }}
+            className="w-full will-change-transform"
           >
             <motion.div
               animate={
                 reducedMotion
                   ? undefined
                   : {
-                      y: [-8, 8, -8],
-                      rotate: [-1, 1, -1],
+                      y: [0, -4, 0, 4, 0],
                     }
               }
               transition={
                 reducedMotion
                   ? undefined
                   : {
-                      duration: 5,
+                      delay: 0.45,
+                      duration: 6,
                       repeat: Infinity,
                       ease: "easeInOut",
                     }
               }
-              className="relative flex w-full items-center justify-center overflow-hidden rounded-[24px] border border-lime-accent/45 bg-ink shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+              className="relative flex w-full items-center justify-center overflow-hidden rounded-[18px] sm:rounded-[24px] border border-lime-accent/45 bg-black/50 md:bg-ink shadow-2xl"
             >
-              <img
-                src={activePhoto.src}
-                alt={activePhoto.alt}
-                className="block max-h-[420px] md:max-h-[500px] w-full object-contain"
-              />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={activePhoto.src}
+                  src={activePhoto.src}
+                  alt={activePhoto.alt}
+                  decoding="async"
+                  initial={reducedMotion ? undefined : { opacity: 0.35 }}
+                  animate={{ opacity: 1 }}
+                  exit={reducedMotion ? undefined : { opacity: 0.35 }}
+                  transition={{ duration: 0.16, ease: "easeOut" }}
+                  className="block max-h-[38dvh] sm:max-h-[42dvh] md:max-h-[500px] w-full object-contain"
+                />
+              </AnimatePresence>
 
               {/* Photo index counter */}
-              <span className="absolute top-4 right-4 rounded-full border border-white/20 bg-ink/75 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
+              <span className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 rounded-full border border-white/20 bg-ink/85 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold text-white">
                 {activePhotoIndex + 1} / {photos.length}
               </span>
             </motion.div>
           </motion.div>
         </div>
 
-        {/* Right: 2-column Grid of Sport Images (as before) */}
+        {/* Right / Bottom: Title controls + thumbnails */}
         <motion.div
-          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 16 }}
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 6, transition: { duration: 0.14 } }}
           transition={{
-            duration: 0.35,
-            delay: reducedMotion ? 0 : 0.12,
+            duration: 0.24,
+            delay: reducedMotion ? 0 : 0.08,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="w-full flex-1 rounded-[28px] border border-white/15 bg-ink/95 p-5 sm:p-7 text-white shadow-2xl backdrop-blur-xl"
+          className="w-full flex-1 md:rounded-[28px] md:border md:border-white/15 md:bg-ink md:p-7 text-white md:shadow-2xl"
         >
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center justify-between gap-2">
             <h2
               id={`sport-gallery-title-${item.id}`}
-              className="font-display text-2xl sm:text-3xl uppercase leading-none text-white"
+              className="font-display text-xl sm:text-3xl uppercase leading-none text-white truncate"
             >
               {item.title}
             </h2>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={() => stepPhoto(-1)}
@@ -184,7 +199,7 @@ export function FloatingDetail({
                 ref={backButtonRef}
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white/85 transition-colors hover:border-lime-accent hover:text-lime-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-white/85 transition-colors hover:border-lime-accent hover:text-lime-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Back
@@ -192,7 +207,7 @@ export function FloatingDetail({
             </div>
           </div>
 
-          <div className="no-scrollbar mt-5 grid max-h-[380px] grid-cols-2 gap-3 overflow-y-auto pr-1">
+          <div className="no-scrollbar mt-3 md:mt-5 grid grid-cols-3 md:grid-cols-2 md:max-h-[380px] gap-2 sm:gap-3 md:overflow-y-auto p-0.5 md:p-1">
             {photos.map((photo, idx) => {
               const isCurrent = idx === activePhotoIndex;
               return (
@@ -204,7 +219,7 @@ export function FloatingDetail({
                   onClick={() => setActivePhotoIndex(idx)}
                   aria-label={`View ${photo.alt}`}
                   aria-pressed={isCurrent}
-                  className={`relative aspect-[4/3] overflow-hidden rounded-[18px] border bg-ink cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent ${
+                  className={`relative aspect-[4/3] overflow-hidden rounded-[12px] sm:rounded-[16px] md:rounded-[18px] border bg-ink cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent ${
                     isCurrent
                       ? "border-lime-accent ring-2 ring-lime-accent/60"
                       : "border-white/12 opacity-75 hover:opacity-100"
@@ -213,6 +228,8 @@ export function FloatingDetail({
                   <img
                     src={photo.src}
                     alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-center"
                   />
                 </motion.button>

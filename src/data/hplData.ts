@@ -59,6 +59,8 @@ export interface AnnouncementItem {
   title: string;
   summary: string;
   pinned?: boolean;
+  href?: string;
+  ctaLabel?: string;
 }
 
 export interface GalleryPhoto {
@@ -78,6 +80,18 @@ export interface TeamMember {
   alt: string;
 }
 
+export interface LeaderMember {
+  id: string;
+  name: string;
+  initials: string;
+  badge: string;
+  role: string;
+  bio: string;
+  group: "leadership" | "hac";
+  featured?: boolean;
+  photo?: string;
+}
+
 export const hplData = {
   navLinks: [
     { label: "Home", href: "#home" },
@@ -86,6 +100,7 @@ export const hplData = {
     { label: "Registration", href: "#registration" },
     { label: "Results", href: "#results" },
     { label: "Gallery", href: "#gallery" },
+    { label: "Our Leaders", href: "#leaders" },
     { label: "Team", href: "#team" },
     { label: "Contact", href: "#contact" },
   ],
@@ -599,40 +614,34 @@ export const hplData = {
   announcements: {
     title: "ANNOUNCEMENTS",
     subtitle:
-      "Official fixtures, rulebook revisions, trial timings, and captain briefings. [Placeholder items — update from content.md]",
+      "Official fixtures, tournament milestones, and live match updates for Hostel Premier League.",
     items: [
       {
         id: "ann-1",
-        date: "DEC 02, 2026 [Placeholder]",
-        category: "SCHEDULE",
-        title: "Phase 2 Knockout Brackets & Ground Timings Released",
+        date: "FROM 26 DEC",
+        category: "PHASE 2",
+        title: "Remaining Matches of Phase 2 Will Start from 26 Dec",
         summary:
-          "Captains must report 30 minutes prior to scheduled kick-off at the Main Sports Ground with valid VIT Bhopal student ID cards.",
+          "Remaining Phase 2 fixtures and matchups resume from 26th December. Captains and squads must report ahead of scheduled match timings.",
         pinned: true,
       },
       {
         id: "ann-2",
-        date: "NOV 29, 2026 [Placeholder]",
-        category: "REGISTRATION",
-        title: "Final Window Open for Athletics & Table Tennis Squads",
+        date: "DEC 30",
+        category: "CLOSING CEREMONY",
+        title: "HPL Closing Ceremony Event on 30th December",
         summary:
-          "House representatives can submit remaining player rosters through the official registration form before deadline closure.",
+          "Celebrate the culmination of the season with the official HPL Closing Ceremony and championship felicitation on 30th December.",
       },
       {
         id: "ann-3",
-        date: "NOV 25, 2026 [Placeholder]",
-        category: "ESPORTS",
-        title: "BGMI & Valorant Lobby Verification & Fair-Play Check",
+        date: "LIVE UPDATES",
+        category: "LIVE SCORES",
+        title: "Check the Live Scoring Website for Every Match Update",
         summary:
-          "All registered esports rosters must complete Discord check-in and device compliance verification prior to match night.",
-      },
-      {
-        id: "ann-4",
-        date: "NOV 20, 2026 [Placeholder]",
-        category: "MERCH & KITS",
-        title: "Official House Jersey Distribution at Hostel Block Desk",
-        summary:
-          "Verified squad members can collect their house kits from the HPL desk between 5:00 PM and 8:00 PM.",
+          "Follow live scores, schedules, and real-time match progress on the official HPL Match Center.",
+        href: "https://hpl-match-center-jc6z.onrender.com/",
+        ctaLabel: "Open Live Scoring Site →",
       },
     ] as AnnouncementItem[],
   },
@@ -707,6 +716,137 @@ export const hplData = {
     ] as GalleryPhoto[],
   },
 
+  leaders: {
+    title: "OUR LEADERS",
+    subtitle:
+      "The institutional leadership, administrative authorities, and Hostel Administrative Council of VIT Bhopal University guiding Hostel Premier League.",
+    universityTitle: "University Leadership & Administration",
+    hacTitle: "Hostel Administrative Council",
+    members: [
+      {
+        id: "dr-g-viswanathan",
+        name: "Dr. G. Viswanathan",
+        initials: "GV",
+        badge: "CHANCELLOR",
+        role: "Founder & Chancellor • VIT University",
+        bio: "Founder of Vellore Engineering College in 1984 and visionary leader behind the transformation of VIT into a globally recognized institution for education, innovation, research, and student excellence.",
+        group: "leadership",
+        featured: true,
+        photo: "/images/leaders/dr-g-viswanathan.jpg",
+      },
+      {
+        id: "dr-sankar-viswanathan",
+        name: "Dr. Sankar Viswanathan",
+        initials: "SV",
+        badge: "VICE PRESIDENT",
+        role: "Vice President • VIT University",
+        bio: "Leading international academic collaborations, innovation-driven education systems, and strategic development initiatives across VIT institutions.",
+        group: "leadership",
+        photo: "/images/leaders/dr-sankar-viswanathan.jpg",
+      },
+      {
+        id: "ms-kadhambari-viswanathan",
+        name: "Ms. Kadhambari S. Viswanathan",
+        initials: "KV",
+        badge: "ASSISTANT VICE PRESIDENT",
+        role: "Assistant Vice President • VIT University",
+        bio: "Advancing next-generation educational leadership and strengthening the global academic and research ecosystem established at VIT.",
+        group: "leadership",
+        photo: "/images/leaders/ms-kadhambari-viswanathan.jpg",
+      },
+      {
+        id: "prof-satish-kumar-modh",
+        name: "Prof. Satish Kumar Modh",
+        initials: "SM",
+        badge: "VICE CHANCELLOR",
+        role: "Vice-Chancellor • VIT Bhopal University",
+        bio: "Academic leader with extensive experience in university administration, institutional strategy, management education, and organizational transformation.",
+        group: "leadership",
+        photo: "/images/leaders/prof-satish-kumar-modh.jpg",
+      },
+      {
+        id: "prof-t-b-sridharan",
+        name: "Prof. T. B. Sridharan",
+        initials: "TS",
+        badge: "PRO VICE CHANCELLOR",
+        role: "Pro Vice-Chancellor • VIT Bhopal University",
+        bio: "Research scholar and academic administrator with expertise in biological sciences, research development, institutional operations, and academic leadership.",
+        group: "leadership",
+        photo: "/images/leaders/prof-t-b-sridharan.jpg",
+      },
+      {
+        id: "dr-gyaan-prakash",
+        name: "Dr. Gyaan Prakash Mishra",
+        initials: "GP",
+        badge: "ACTING REGISTRAR",
+        role: "Acting Registrar • VIT Bhopal University",
+        bio: "Senior administrative professional with extensive expertise in human resource management, legal administration, institutional governance, and university operations.",
+        group: "leadership",
+        photo: "/images/leaders/dr-gyaan-prakash.jpg",
+      },
+      {
+        id: "dr-prabakar-s",
+        name: "Dr. Prabakar S",
+        initials: "PS",
+        badge: "CHAIRPERSON",
+        role: "Hostel Administrative Council Chairperson",
+        bio: "Leading the Hostel Administrative Council with authority over hostel governance, policy direction, student welfare, and coordination between residential services and university administration.",
+        group: "leadership",
+        photo: "/images/leaders/dr-prabakar-s.jpg",
+      },
+      {
+        id: "dr-jastin-samuel-r",
+        name: "Dr. Jastin Samuel R",
+        initials: "JS",
+        badge: "HAC MEMBER SECRETARY",
+        role: "SBET • Member Secretary (MS)",
+        bio: "Supervising hostel administration coordination, institutional activity governance, and operational support systems across all hostels.",
+        group: "hac",
+        photo: "/images/leaders/dr-jastin-samuel-r.jpg",
+      },
+      {
+        id: "dr-neha-choubey",
+        name: "Dr. Neha Choubey",
+        initials: "NC",
+        badge: "HAC MEMBER SECRETARY",
+        role: "SASL-Maths • Member Secretary (MS)",
+        bio: "Supporting student activity management, hostel governance, academic coordination, and institutional supervision for all hostels.",
+        group: "hac",
+        photo: "/images/leaders/dr-neha-choubey.jpg",
+      },
+      {
+        id: "dr-poonkuntran-s",
+        name: "Dr. Poonkuntran S",
+        initials: "PS",
+        badge: "OBSERVER",
+        role: "Hostel Administrative Council Observer",
+        bio: "Appointed as an observer for the Hostel Administrative Council, supporting governance review, policy oversight, and coordination between university and hostel administration.",
+        group: "hac",
+        photo: "/images/leaders/dr-poonkuntran-s.jpg",
+      },
+      {
+        id: "dr-anant-kant-shukla",
+        name: "Dr. Anant Kant Shukla",
+        initials: "AS",
+        badge: "OBSERVER",
+        role: "Hostel Administrative Council Observer",
+        bio: "Appointed as an observer for the Hostel Administrative Council, contributing to oversight of student welfare, hostel policy, and council coordination.",
+        group: "hac",
+        photo: "/images/leaders/dr-anant-kant-shukla.jpg",
+      },
+      {
+        id: "dr-abhishek-israel",
+        name: "Dr. Abhishek Israel",
+        initials: "AI",
+        badge: "FR SPORTS",
+        role: "Faculty Mentor • FR Sports",
+        bio: "Supervising the complete operational framework of Hostel Premier League, including leadership coordination, championship execution, sports discipline systems, tournament governance, and large-scale event management standards.",
+        group: "hac",
+        photo: "/images/leaders/dr-abhishek-israel.jpg",
+      },
+    ] as LeaderMember[],
+  },
+
   team: {
     title: "OUR TEAM",
     subtitle:
@@ -751,8 +891,9 @@ export const hplData = {
     heading: "GET IN TOUCH",
     subheading:
       "Have questions about house trials, match fixtures, sponsorships, or volunteer roles?",
-    email: "contact@hplvitbhopal.site [Placeholder]",
-    phone: "+91 00000 00000 [Placeholder]",
+    email: "hpl@vitbhopal.ac.in",
+    phone: "7869315910 | 7024240871 | 7024240862",
+    phones: ["7869315910", "7024240871", "7024240862"],
     location: "VIT Bhopal University, Kothri Kalan, Sehore, MP 466114",
     instagram: "https://www.instagram.com/",
     youtube: "https://www.youtube.com/",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { SportPickerItem } from "@/data/sportsPickerData";
 import { SportStrip } from "./SportStrip";
@@ -22,6 +22,11 @@ export function StripCarousel({
   const stripRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+
+  // Clear hover state on filter change or modal toggle so no strip gets stuck dimmed
+  useEffect(() => {
+    setHoveredId(null);
+  }, [items, selectedId]);
 
   const dragState = useRef({
     active: false,
@@ -83,11 +88,11 @@ export function StripCarousel({
       {/* Left & Right edge fade masks */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-20 w-10 sm:w-16 bg-gradient-to-r from-ink to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 z-20 w-5 sm:w-16 bg-gradient-to-r from-ink to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-20 w-10 sm:w-16 bg-gradient-to-l from-ink to-transparent"
+        className="pointer-events-none absolute inset-y-0 right-0 z-20 w-5 sm:w-16 bg-gradient-to-l from-ink to-transparent"
       />
 
       {/* Scroll arrow nudges */}
@@ -115,7 +120,7 @@ export function StripCarousel({
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}
         onPointerLeave={endDrag}
-        className={`no-scrollbar relative z-10 flex h-[430px] sm:h-[490px] items-center overflow-x-auto snap-x snap-mandatory px-10 sm:px-16 select-none ${
+        className={`no-scrollbar relative z-10 flex h-[370px] sm:h-[490px] items-center overflow-x-auto snap-x snap-mandatory px-4 sm:px-16 select-none ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >

@@ -23,12 +23,12 @@ export function ActionPillButton({
   const pillColors =
     variant === "white"
       ? "bg-white text-[#0B0B0D] hover:bg-[#C8F26B]"
-      : "bg-[#0B0B0D] text-white hover:bg-[#1a1a20]";
+      : "bg-[#0B0B0D] text-white hover:bg-[#1a1a20] dark:bg-white dark:text-[#0B0B0D] dark:hover:bg-[#C8F26B]";
 
   const circleColors =
     variant === "white"
       ? "bg-white text-[#0B0B0D] group-hover:bg-[#C8F26B]"
-      : "bg-[#0B0B0D] text-white";
+      : "bg-[#0B0B0D] text-white dark:bg-white dark:text-[#0B0B0D] dark:group-hover:bg-[#C8F26B]";
 
   const isExternal = href.startsWith("http");
 

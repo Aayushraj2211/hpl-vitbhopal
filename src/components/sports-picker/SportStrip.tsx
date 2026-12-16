@@ -69,24 +69,15 @@ export function SportStrip({
   const heightPct = HEIGHT_PATTERN[index % HEIGHT_PATTERN.length];
   const verticalOffset = reducedMotion ? 0 : OFFSET_PATTERN[index % OFFSET_PATTERN.length];
 
-  const baseWidth = isDesktop ? 132 : 94;
+  const baseWidth = isDesktop ? 132 : 90;
+  const someoneElseSelected = selectedIndex !== -1 && !isSelected;
   const targetWidth = isDesktop
-    ? isHovered
+    ? isHovered && !someoneElseSelected
       ? 204
-      : hasAnyHovered
+      : hasAnyHovered && !someoneElseSelected && !isSelected
       ? 112
       : baseWidth
     : baseWidth;
-
-  const someoneElseSelected = selectedIndex !== -1 && !isSelected;
-  const driftX = someoneElseSelected
-    ? index < selectedIndex
-      ? -72
-      : 72
-    : 0;
-  const driftDelay = someoneElseSelected
-    ? Math.min(Math.abs(index - selectedIndex) * 0.03, 0.24)
-    : 0;
 
   const isDimmedNeighbour = hasAnyHovered && !isHovered && !someoneElseSelected;
 
@@ -95,21 +86,14 @@ export function SportStrip({
       className="relative flex h-full shrink-0 snap-center items-center justify-center border-r border-white/10 px-2 first:border-l first:border-white/10"
       animate={{
         width: targetWidth,
-        x: reducedMotion ? 0 : driftX,
-        opacity: someoneElseSelected ? 0.12 : isDimmedNeighbour ? 0.5 : 1,
+        opacity: someoneElseSelected ? 0 : isDimmedNeighbour ? 0.45 : 1,
       }}
       transition={{
-        width: { type: "spring", stiffness: 200, damping: 25 },
-        x: { duration: 0.45, delay: driftDelay, ease: [0.22, 1, 0.36, 1] },
-        opacity: { duration: 0.3, delay: driftDelay },
+        width: { type: "spring", stiffness: 260, damping: 28 },
+        opacity: { duration: 0.2, ease: "easeOut" },
       }}
       style={{
         perspective: 900,
-        filter: someoneElseSelected
-          ? "blur(3px)"
-          : isDimmedNeighbour
-          ? "grayscale(40%)"
-          : "none",
       }}
     >
       <div
@@ -127,6 +111,14 @@ export function SportStrip({
             ref={buttonRef}
             type="button"
             layoutId={reducedMotion ? undefined : `sport-strip-card-${item.id}`}
+            transition={{
+              layout: {
+                type: "spring",
+                stiffness: 260,
+                damping: 30,
+                mass: 0.9,
+              },
+            }}
             aria-label={`${item.title} (${item.category}) — view details`}
             onPointerEnter={onHoverStart}
             onPointerLeave={() => {
@@ -139,7 +131,10 @@ export function SportStrip({
               onHoverEnd();
               resetTilt();
             }}
-            onClick={(e) => onSelect(e.currentTarget)}
+            onClick={(e) => {
+              resetTilt();
+              onSelect(e.currentTarget);
+            }}
             onKeyDown={(e) => {
               if (e.key === "ArrowRight") {
                 e.preventDefault();
@@ -150,15 +145,13 @@ export function SportStrip({
               }
             }}
             style={
-              reducedMotion
+              reducedMotion || selectedIndex !== -1
                 ? undefined
                 : {
                     rotateX,
                     rotateY,
-                    transformStyle: "preserve-3d",
                   }
             }
-            whileTap={{ scale: 0.97 }}
             className={`group relative h-full w-full overflow-hidden rounded-[18px] border bg-ink text-center shadow-2xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent ${
               isHovered
                 ? "border-lime-accent/70 shadow-[0_18px_50px_rgba(200,242,107,0.16)]"
@@ -174,7 +167,8 @@ export function SportStrip({
               src={item.image}
               alt={item.title}
               draggable={false}
-              className={`h-full w-full object-cover object-center transition-transform duration-500 ${
+              decoding="async"
+              className={`h-full w-full object-cover object-center transition-transform duration-300 ${
                 isHovered ? "scale-105 brightness-110" : "brightness-90"
               }`}
             />
@@ -198,7 +192,7 @@ export function SportStrip({
               <motion.span
                 animate={{ scale: isHovered ? 1.08 : 1 }}
                 transition={{ type: "spring", stiffness: 240, damping: 24 }}
-                className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] leading-snug"
+                className="font-sans text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] leading-snug break-words"
               >
                 {item.title}
               </motion.span>

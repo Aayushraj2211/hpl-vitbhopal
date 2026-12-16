@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, useReducedMotion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, useReducedMotion } from "framer-motion";
 import {
   sportsPickerItems,
   type SportPickerItem,
@@ -20,13 +20,12 @@ export function SportsPickerSection() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
-  // Preload strip and gallery images to prevent flicker during float transition
+  // Preload strip cover images (gallery thumbnails load on demand)
   useEffect(() => {
     sportsPickerItems.forEach((item) => {
-      item.galleryImages.forEach((photo) => {
-        const img = new window.Image();
-        img.src = photo.src;
-      });
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = item.image;
     });
   }, []);
 
@@ -105,7 +104,7 @@ export function SportsPickerSection() {
     <section
       id="gallery"
       aria-label="HPL Gallery — Pick your game"
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden rounded-[32px] md:rounded-[40px] bg-ink pt-16 pb-16 text-white mx-0"
+      className="relative flex min-h-[600px] md:min-h-screen flex-col justify-between overflow-hidden rounded-[24px] sm:rounded-[32px] md:rounded-[40px] bg-ink pt-10 sm:pt-14 md:pt-16 pb-10 sm:pb-14 md:pb-16 text-white mx-0"
     >
       {/* Top Bar: Search + Gallery Heading */}
       <div className="relative z-20 mx-auto flex w-full max-w-[1380px] flex-col gap-4 px-4 sm:px-6 lg:px-10 sm:flex-row sm:items-center sm:justify-between">
@@ -121,37 +120,39 @@ export function SportsPickerSection() {
         </div>
       </div>
 
-      {/* Main Stage: Left vertical Category Menu + Full-bleed Horizontal Strips */}
-      <div className="relative z-10 mx-auto my-auto flex w-full max-w-[1440px] flex-col md:flex-row md:items-center gap-6 px-4 sm:px-6 lg:px-10 py-6">
-        <aside className="shrink-0 md:w-32">
-          <CategoryMenu active={category} onSelect={setCategory} />
-        </aside>
+      {/* Main Stage: Shared LayoutGroup for seamless floating card transition */}
+      <LayoutGroup id="sports-picker-gallery">
+        <div className="relative z-10 mx-auto my-auto flex w-full max-w-[1440px] flex-col md:flex-row md:items-center gap-4 md:gap-6 px-3 sm:px-6 lg:px-10 py-4 md:py-6">
+          <aside className="shrink-0 md:w-32">
+            <CategoryMenu active={category} onSelect={setCategory} />
+          </aside>
 
-        <StripCarousel
-          items={filteredItems}
-          selectedId={selectedId}
-          reducedMotion={prefersReducedMotion}
-          onSelect={openSport}
-        />
-      </div>
+          <StripCarousel
+            items={filteredItems}
+            selectedId={selectedId}
+            reducedMotion={prefersReducedMotion}
+            onSelect={openSport}
+          />
+        </div>
+
+        {/* Floating Shared-Element Multi-Image Gallery Overlay */}
+        <AnimatePresence>
+          {selectedItem && (
+            <FloatingDetail
+              key={selectedItem.id}
+              item={selectedItem}
+              reducedMotion={prefersReducedMotion}
+              onClose={closeSport}
+            />
+          )}
+        </AnimatePresence>
+      </LayoutGroup>
 
       {/* Bottom subtle hint */}
       <div className="relative z-20 mx-auto flex w-full max-w-[1380px] items-center justify-between px-4 sm:px-6 lg:px-10 text-[11px] text-white/45">
         <span>Drag, swipe, or use arrow keys • Click any strip to view photos</span>
         <span className="hidden sm:inline">{filteredItems.length} galleries</span>
       </div>
-
-      {/* Floating Shared-Element Multi-Image Gallery Overlay */}
-      <AnimatePresence>
-        {selectedItem && (
-          <FloatingDetail
-            key={selectedItem.id}
-            item={selectedItem}
-            reducedMotion={prefersReducedMotion}
-            onClose={closeSport}
-          />
-        )}
-      </AnimatePresence>
     </section>
   );
 }

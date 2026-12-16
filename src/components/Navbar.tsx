@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { hplData } from "@/data/hplData";
 import { ActionPillButton } from "./ActionPillButton";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function HplCrest({ className = "h-11 w-11" }: { className?: string }) {
   return (
@@ -66,7 +67,7 @@ export function Navbar() {
                 href={link.href}
                 onClick={() => setActiveNav(link.href)}
                 whileTap={{ scale: 0.94 }}
-                className={`relative rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
+                className={`relative whitespace-nowrap rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors ${
                   isActive
                     ? "text-[#0B0B0D] font-semibold"
                     : "text-white/85 hover:text-white"
@@ -87,6 +88,7 @@ export function Navbar() {
 
         {/* Right CTAs */}
         <div className="hidden md:flex items-center gap-2.5">
+          <ThemeToggle />
           <motion.a
             href="#registration"
             whileHover={{ scale: 1.03 }}
@@ -98,22 +100,25 @@ export function Navbar() {
           </motion.a>
           <ActionPillButton
             label="Live Scores"
-            href="https://hpl-match-center.onrender.com/#/matches"
+            href="https://hpl-match-center-jc6z.onrender.com/"
             variant="white"
           />
         </div>
 
-        {/* Mobile / tablet toggle */}
-        <motion.button
-          type="button"
-          whileTap={{ scale: 0.9 }}
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileOpen}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md xl:hidden cursor-pointer"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </motion.button>
+        {/* Mobile / tablet quick theme toggle + menu button */}
+        <div className="flex items-center gap-2 xl:hidden">
+          <ThemeToggle className="h-10 w-10 md:hidden" />
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.9 }}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-md cursor-pointer"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </motion.button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}
@@ -152,7 +157,7 @@ export function Navbar() {
               </a>
               <ActionPillButton
                 label="Live Scores"
-                href="https://hpl-match-center.onrender.com/#/matches"
+                href="https://hpl-match-center-jc6z.onrender.com/"
                 variant="white"
               />
             </div>
