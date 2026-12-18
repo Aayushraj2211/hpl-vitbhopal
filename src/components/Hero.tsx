@@ -27,6 +27,11 @@ export function Hero() {
         <img
           src={hplData.hero.heroImage}
           alt={hplData.hero.heroImageAlt}
+          width={1440}
+          height={841}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="h-full w-full object-cover object-center opacity-70"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/35 to-[#0B0B0D]" />
@@ -35,12 +40,7 @@ export function Hero() {
 
       {/* Main Title Block */}
       <div className="relative z-10 mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-5xl"
-        >
+        <div className="max-w-5xl">
           <p className="mb-2 text-xs sm:text-sm font-medium tracking-wide text-white/85">
             {hplData.hero.eyebrow}
           </p>
@@ -56,7 +56,7 @@ export function Hero() {
           <p className="mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-white/75">
             {hplData.hero.description}
           </p>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

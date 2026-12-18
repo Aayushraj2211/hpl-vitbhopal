@@ -18,8 +18,8 @@
   --hpl-slate-500: #6b7280;
   --hpl-slate-700: #374151;
 
-  --hpl-font-display: "Anton", Impact, "Arial Narrow", sans-serif;
-  --hpl-font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --hpl-font-display: var(--font-anton), "Anton", Impact, "Arial Narrow", sans-serif;
+  --hpl-font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
   --hpl-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --hpl-radius-card: 24px;

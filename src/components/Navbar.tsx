@@ -13,8 +13,11 @@ export function HplCrest({ className = "h-11 w-11" }: { className?: string }) {
       className={`inline-flex shrink-0 overflow-hidden rounded-full border border-[#C9A24A]/60 bg-[#0B0B0D] shadow-md ${className}`}
     >
       <img
-        src="/images/hpl-logo.jpg"
+        src="/images/hpl-logo.webp"
         alt="Hostel Premier League (HPL) VIT Bhopal crest logo"
+        width={44}
+        height={44}
+        decoding="async"
         className="h-full w-full scale-[1.04] object-cover"
       />
     </span>

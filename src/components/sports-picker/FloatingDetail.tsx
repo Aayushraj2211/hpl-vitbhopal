@@ -141,6 +141,8 @@ export function FloatingDetail({
                   key={activePhoto.src}
                   src={activePhoto.src}
                   alt={activePhoto.alt}
+                  width={800}
+                  height={600}
                   decoding="async"
                   initial={reducedMotion ? undefined : { opacity: 0.35 }}
                   animate={{ opacity: 1 }}
@@ -228,6 +230,8 @@ export function FloatingDetail({
                   <img
                     src={photo.src}
                     alt={photo.alt}
+                    width={180}
+                    height={135}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-center"

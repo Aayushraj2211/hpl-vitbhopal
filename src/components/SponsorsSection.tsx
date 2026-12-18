@@ -41,8 +41,11 @@ export function SponsorsSection() {
                     <img
                       src={sponsor.logo}
                       alt={sponsor.alt}
-                      draggable={false}
+                      width={240}
+                      height={144}
+                      loading="lazy"
                       decoding="async"
+                      draggable={false}
                       className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>

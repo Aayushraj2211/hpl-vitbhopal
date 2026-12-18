@@ -48,6 +48,9 @@ export function AutoScrollCarousel<T>({
 
   const hoveredRef = useRef(false);
   const focusedRef = useRef(false);
+  const inViewRef = useRef(false);
+  const cachedPeriodRef = useRef(0);
+  const cachedMaxScrollRef = useRef(0);
   const floatScrollRef = useRef(0);
   const lastProgrammaticScrollRef = useRef(-1);
   const directionRef = useRef<1 | -1>(1);
@@ -58,30 +61,41 @@ export function AutoScrollCarousel<T>({
     startScrollLeft: 0,
   });
 
-  // Continuous 60fps requestAnimationFrame auto-scroll (zero effect churn on hover)
+  // Cache layout geometry & pause rAF auto-scroll when carousel is offscreen
   useEffect(() => {
-    if (prefersReducedMotion || items.length === 0) return;
+    const track = trackRef.current;
+    if (!track || prefersReducedMotion || items.length === 0) return;
+
+    const measure = () => {
+      cachedPeriodRef.current = firstGroupRef.current?.offsetWidth ?? 0;
+      cachedMaxScrollRef.current = Math.max(0, track.scrollWidth - track.clientWidth);
+    };
+
+    measure();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    ro?.observe(track);
+    if (firstGroupRef.current) ro?.observe(firstGroupRef.current);
 
     let rafId = 0;
     let lastTime = performance.now();
 
     const step = (now: number) => {
+      if (!inViewRef.current || document.hidden) {
+        rafId = 0;
+        return;
+      }
+
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      const track = trackRef.current;
-      const firstGroup = firstGroupRef.current;
-
       if (
-        track &&
-        firstGroup &&
         !hoveredRef.current &&
         !focusedRef.current &&
         !dragState.current.active &&
         now >= pauseUntilRef.current
       ) {
         if (loop) {
-          const period = firstGroup.offsetWidth;
+          const period = cachedPeriodRef.current;
           if (period > 0) {
             floatScrollRef.current += speed * dt;
             if (floatScrollRef.current >= period) {
@@ -91,7 +105,7 @@ export function AutoScrollCarousel<T>({
             lastProgrammaticScrollRef.current = track.scrollLeft;
           }
         } else {
-          const maxScroll = track.scrollWidth - track.clientWidth;
+          const maxScroll = cachedMaxScrollRef.current;
           if (maxScroll > 2) {
             floatScrollRef.current += speed * dt * directionRef.current;
             if (floatScrollRef.current >= maxScroll) {
@@ -112,8 +126,55 @@ export function AutoScrollCarousel<T>({
       rafId = window.requestAnimationFrame(step);
     };
 
-    rafId = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(rafId);
+    const startRaf = () => {
+      if (!rafId && inViewRef.current && !document.hidden) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+
+    const stopRaf = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const io =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              inViewRef.current = entries.some((e) => e.isIntersecting);
+              if (inViewRef.current) {
+                measure();
+                startRaf();
+              } else {
+                stopRaf();
+              }
+            },
+            { rootMargin: "120px" }
+          )
+        : null;
+
+    if (io) {
+      io.observe(track);
+    } else {
+      inViewRef.current = true;
+      startRaf();
+    }
+
+    const onVisibility = () => {
+      if (document.hidden) stopRaf();
+      else startRaf();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      stopRaf();
+      ro?.disconnect();
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, [prefersReducedMotion, items.length, speed, loop]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {

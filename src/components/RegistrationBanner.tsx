@@ -13,6 +13,10 @@ export function RegistrationBanner() {
             <img
               src={hplData.registration.bannerImage}
               alt={hplData.registration.bannerImageAlt}
+              width={1200}
+              height={800}
+              loading="lazy"
+              decoding="async"
               className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/65 to-black/75" />

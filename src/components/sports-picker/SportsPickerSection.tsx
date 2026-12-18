@@ -1,15 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, LayoutGroup, useReducedMotion } from "framer-motion";
 import {
   sportsPickerItems,
   type SportPickerItem,
 } from "@/data/sportsPickerData";
 import { CategoryMenu, type CategoryFilter } from "./CategoryMenu";
-import { FloatingDetail } from "./FloatingDetail";
 import { SearchBox } from "./SearchBox";
 import { StripCarousel } from "./StripCarousel";
+
+const FloatingDetail = dynamic(
+  () => import("./FloatingDetail").then((m) => m.FloatingDetail),
+  { ssr: false }
+);
 
 const HASH_PREFIX = "#/sport/";
 
@@ -18,15 +23,41 @@ export function SportsPickerSection() {
   const [category, setCategory] = useState<CategoryFilter>("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const preloadedRef = useRef(false);
 
-  // Preload strip cover images (gallery thumbnails load on demand)
+  // Preload strip cover images only when #gallery nears the viewport
   useEffect(() => {
-    sportsPickerItems.forEach((item) => {
-      const img = new window.Image();
-      img.decoding = "async";
-      img.src = item.image;
-    });
+    const el = sectionRef.current;
+    if (!el || preloadedRef.current) return;
+
+    const preloadCovers = () => {
+      if (preloadedRef.current) return;
+      preloadedRef.current = true;
+      sportsPickerItems.forEach((item) => {
+        const img = new window.Image();
+        img.decoding = "async";
+        img.src = item.image;
+      });
+    };
+
+    if (typeof IntersectionObserver === "undefined") {
+      preloadCovers();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          preloadCovers();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "500px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   // Sync selection with URL hash (#/sport/<id>) for deep-links & browser Back
@@ -102,6 +133,7 @@ export function SportsPickerSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="gallery"
       aria-label="HPL Gallery — Pick your game"
       className="relative flex min-h-[600px] md:min-h-screen flex-col justify-between overflow-hidden rounded-[24px] sm:rounded-[32px] md:rounded-[40px] bg-ink pt-10 sm:pt-14 md:pt-16 pb-10 sm:pb-14 md:pb-16 text-white mx-0"

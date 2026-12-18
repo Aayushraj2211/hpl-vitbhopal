@@ -4,7 +4,7 @@ import "@/styles/team-spotlight.css";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { spotlightTeamData, type SpotlightTeamRecord } from "@/data/teamData";
+import { coreLeadsData, type SpotlightTeamRecord } from "@/data/coreLeadsData";
 import { AutoScrollCarousel } from "./AutoScrollCarousel";
 import { Reveal } from "./Reveal";
 
@@ -180,8 +180,11 @@ function CoreLeadCard({
           <img
             src={member.photo}
             alt={`${member.name} — ${member.role}`}
-            draggable={false}
+            width={280}
+            height={384}
+            loading="lazy"
             decoding="async"
+            draggable={false}
             className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
@@ -210,7 +213,7 @@ function CoreLeadCard({
 export function TeamSection() {
   const coreLeads = useMemo(
     () =>
-      spotlightTeamData
+      coreLeadsData
         .filter(
           (m) =>
             m.isCoreLead &&
@@ -390,6 +393,8 @@ export function TeamSection() {
                   <img
                     src={modalLead.photo}
                     alt={`${modalLead.name} — ${modalLead.role}`}
+                    width={320}
+                    height={360}
                     decoding="async"
                   />
                 </div>

@@ -166,8 +166,11 @@ export function SportStrip({
             <img
               src={item.image}
               alt={item.title}
-              draggable={false}
+              width={204}
+              height={420}
+              loading="lazy"
               decoding="async"
+              draggable={false}
               className={`h-full w-full object-cover object-center transition-transform duration-300 ${
                 isHovered ? "scale-105 brightness-110" : "brightness-90"
               }`}

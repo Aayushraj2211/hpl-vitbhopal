@@ -1,6 +1,14 @@
 "use client";
 
-import { SportsPickerSection } from "./sports-picker/SportsPickerSection";
+import dynamic from "next/dynamic";
+
+const SportsPickerSection = dynamic(
+  () =>
+    import("./sports-picker/SportsPickerSection").then(
+      (m) => m.SportsPickerSection
+    ),
+  { ssr: true }
+);
 
 export function GallerySection() {
   return (

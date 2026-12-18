@@ -27,6 +27,10 @@ export function AboutSection() {
                   <img
                     src={sponsor.logo}
                     alt={sponsor.logoAlt ?? sponsor.name}
+                    width={sponsor.roundedLogo ? 48 : 116}
+                    height={sponsor.roundedLogo ? 48 : 44}
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                     className={
                       sponsor.roundedLogo

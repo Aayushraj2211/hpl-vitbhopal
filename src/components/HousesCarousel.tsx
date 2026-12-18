@@ -153,11 +153,15 @@ export function HousesCarousel() {
                   </span>
                 </div>
 
-                {/* Centerpiece: Full uncropped house crest PNG */}
+                {/* Centerpiece: Full uncropped house crest WebP */}
                 <div className="relative z-10 my-auto flex items-center justify-center py-1">
                   <img
                     src={house.image}
                     alt={house.alt}
+                    width={260}
+                    height={215}
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                     className="h-[190px] sm:h-[215px] w-full object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:scale-105"
                   />

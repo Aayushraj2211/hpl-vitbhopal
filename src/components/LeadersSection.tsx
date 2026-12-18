@@ -28,6 +28,10 @@ function LeaderCard({ member }: { member: LeaderMember }) {
           <img
             src={member.photo}
             alt={`${member.name} — ${member.role}`}
+            width={295}
+            height={256}
+            loading="lazy"
+            decoding="async"
             draggable={false}
             className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />

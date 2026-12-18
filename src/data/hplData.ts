@@ -32,30 +32,6 @@ export interface HouseStanding {
   status: string;
 }
 
-export interface PhaseResult {
-  id: string;
-  category:
-  | "Badminton"
-  | "Table Tennis"
-  | "Chess"
-  | "Cube Solving"
-  | "Carrom"
-  | "FIFA"
-  | "Free Fire"
-  | "BGMI"
-  | "Valorant"
-  | "Gully Cricket"
-  | "Basketball"
-  | "Mini Soccer";
-  event: string;
-  winnerNames: string;
-  winnerHouseAndReg: string;
-  runnerUpNames: string;
-  runnerUpHouseAndReg: string;
-  winnerRoster?: string[];
-  runnerUpRoster?: string[];
-}
-
 export interface AnnouncementItem {
   id: string;
   date: string;
@@ -67,22 +43,7 @@ export interface AnnouncementItem {
   ctaLabel?: string;
 }
 
-export interface GalleryPhoto {
-  id: string;
-  src: string;
-  alt: string;
-  caption: string;
-  sport: string;
-  tall?: boolean;
-}
 
-export interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  photo: string;
-  alt: string;
-}
 
 export interface LeaderMember {
   id: string;
@@ -121,8 +82,7 @@ export const hplData = {
     nextMatchIso: "2026-12-06T03:50:00+05:30",
     matchDateLabel: "Dec 6, 2026 [Placeholder]",
     venueLabel: "VIT Bhopal Sports Complex • Kothri Kalan",
-    heroImage:
-      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=2000&q=85",
+    heroImage: "/images/hero-stadium.webp",
     heroImageAlt:
       "Dramatic night stadium pitch under floodlights for Hostel Premier League VIT Bhopal",
   },
@@ -138,7 +98,7 @@ export const hplData = {
         incharge: "Dr Ashfaque",
         captainG: "Parikrama Gargav",
         captainB: "Atiqur Rehman",
-        image: "/images/houses/ken-cheetahs.png",
+        image: "/images/houses/ken-cheetahs.webp",
         alt: "Ken Cheetahs official house crest",
         glowColor: "rgba(239, 68, 68, 0.36)",
       },
@@ -148,7 +108,7 @@ export const hplData = {
         incharge: "Dr Siva Balan",
         captainG: "Aditi Singh",
         captainB: "Deepender Yadav",
-        image: "/images/houses/tons-tigers.png",
+        image: "/images/houses/tons-tigers.webp",
         alt: "Tons Tigers official house crest",
         glowColor: "rgba(249, 115, 22, 0.36)",
       },
@@ -158,7 +118,7 @@ export const hplData = {
         incharge: "Dr Velmani",
         captainG: "Punyatirtha",
         captainB: "Asmit Yadav",
-        image: "/images/houses/harangi-jaguars.png",
+        image: "/images/houses/harangi-jaguars.webp",
         alt: "Harangi Jaguars official house crest",
         glowColor: "rgba(34, 197, 94, 0.34)",
       },
@@ -168,7 +128,7 @@ export const hplData = {
         incharge: "Dr Ashish",
         captainG: "P Soumya",
         captainB: "Shashank Kumar",
-        image: "/images/houses/shimsha-panthers.png",
+        image: "/images/houses/shimsha-panthers.webp",
         alt: "Shimsha Panthers official house crest",
         glowColor: "rgba(59, 130, 246, 0.38)",
       },
@@ -178,7 +138,7 @@ export const hplData = {
         incharge: "Dr Anurag",
         captainG: "Riddhi Garg",
         captainB: "Rajveer",
-        image: "/images/houses/kabini-lynx.png",
+        image: "/images/houses/kabini-lynx.webp",
         alt: "Kabini Lynx official house crest",
         glowColor: "rgba(168, 85, 247, 0.36)",
       },
@@ -188,7 +148,7 @@ export const hplData = {
         incharge: "Dr Clement",
         captainG: "Isha",
         captainB: "Kaif",
-        image: "/images/houses/orsang-leopards.png",
+        image: "/images/houses/orsang-leopards.webp",
         alt: "Orsang Leopards official house crest",
         glowColor: "rgba(56, 189, 248, 0.36)",
       },
@@ -198,7 +158,7 @@ export const hplData = {
         incharge: "Dr Krishna",
         captainG: "Adrija",
         captainB: "Divyansh",
-        image: "/images/houses/arkavati-lions.png",
+        image: "/images/houses/arkavati-lions.webp",
         alt: "Arkavati Lions official house crest",
         glowColor: "rgba(234, 179, 8, 0.34)",
       },
@@ -213,7 +173,7 @@ export const hplData = {
         name: "VIT BHOPAL SPORTS",
         role: "Host University",
         badgeText: "HOST UNIVERSITY",
-        logo: "/images/vit-bhopal-logo.png",
+        logo: "/images/vit-bhopal-logo.webp",
         logoAlt: "VIT Bhopal University logo",
         invertOnLight: true,
       },
@@ -222,7 +182,7 @@ export const hplData = {
         name: "HOSTEL ADMINISTRATION COUNCIL",
         role: "Official League Partner",
         badgeText: "OFFICIAL PARTNER",
-        logo: "/images/hpl-logo.jpg",
+        logo: "/images/hpl-logo.webp",
         logoAlt: "Hostel Premier League (HPL) official logo",
         roundedLogo: true,
       },
@@ -297,329 +257,7 @@ export const hplData = {
         status: "Lower Table",
       },
     ] as HouseStanding[],
-    phase1Results: [
-      {
-        id: "p1-1",
-        category: "Badminton",
-        event: "Badminton Singles Boys",
-        winnerNames: "Abhyuday Sharma",
-        winnerHouseAndReg: "Shimsha Panthers (25BCE11221)",
-        runnerUpNames: "Prateek Chaturvedi",
-        runnerUpHouseAndReg: "Arkavati Lions (24BCE10168)",
-      },
-      {
-        id: "p1-2",
-        category: "Badminton",
-        event: "Badminton Singles Girls",
-        winnerNames: "Vikashini A",
-        winnerHouseAndReg: "Kabini Lynx (26MIP10065)",
-        runnerUpNames: "Akshima Sharma",
-        runnerUpHouseAndReg: "Arkavati Lions (26BAI10830)",
-      },
-      {
-        id: "p1-3",
-        category: "Badminton",
-        event: "Badminton Doubles Girls",
-        winnerNames: "Disha K Moolya & Tulsi Sharma",
-        winnerHouseAndReg: "Tons Tigers (25BCY10003 / 25BCY10120)",
-        runnerUpNames: "Padmakshyee Behera & Vikashini A",
-        runnerUpHouseAndReg: "Kabini Lynx (24BCE10125 / 26MIP10065)",
-      },
-      {
-        id: "p1-4",
-        category: "Badminton",
-        event: "Badminton Doubles Boys",
-        winnerNames: "Yashwardhan Singh & Ankit Saha",
-        winnerHouseAndReg: "Shimsha Panthers (26BAI10828 / 26BCE10859)",
-        runnerUpNames: "Sanskar Yadav & Tanmay Sharda",
-        runnerUpHouseAndReg: "Kabini Lynx (25BCE10643 / 25BAI11394)",
-      },
-      {
-        id: "p1-5",
-        category: "Table Tennis",
-        event: "Table Tennis Girls",
-        winnerNames: "Krupa Kotecha",
-        winnerHouseAndReg: "Harangi Jaguars (24BCE11262)",
-        runnerUpNames: "Alviya Kazmi",
-        runnerUpHouseAndReg: "Orsang Leopards (24MEI10100)",
-      },
-      {
-        id: "p1-6",
-        category: "Table Tennis",
-        event: "Table Tennis Boys",
-        winnerNames: "Rachit Jain",
-        winnerHouseAndReg: "Harangi Jaguars (26BAI10197)",
-        runnerUpNames: "Lakshanya Chhabra",
-        runnerUpHouseAndReg: "Kabini Lynx (24BCE11517)",
-      },
-      {
-        id: "p1-7",
-        category: "Chess",
-        event: "Chess Boys",
-        winnerNames: "Anish Godse",
-        winnerHouseAndReg: "Orsang Leopards (26MVD10017)",
-        runnerUpNames: "Shivesh Pratap Singh",
-        runnerUpHouseAndReg: "Orsang Leopards (25BSA10131)",
-      },
-      {
-        id: "p1-8",
-        category: "Chess",
-        event: "Chess Girls",
-        winnerNames: "Khushi Mishra",
-        winnerHouseAndReg: "Orsang Leopards (24BAI10509)",
-        runnerUpNames: "Khanak Lohana",
-        runnerUpHouseAndReg: "Tons Tigers (25BEC10085)",
-      },
-      {
-        id: "p1-9",
-        category: "Cube Solving",
-        event: "Cube Solving Boys",
-        winnerNames: "Kumar Utkarsh",
-        winnerHouseAndReg: "Ken Cheetahs (26BCE11651)",
-        runnerUpNames: "Shreeraj Chittewan",
-        runnerUpHouseAndReg: "Tons Tigers (25BAI10366)",
-      },
-      {
-        id: "p1-10",
-        category: "Cube Solving",
-        event: "Cube Solving Girls",
-        winnerNames: "Vaishnavi Jha",
-        winnerHouseAndReg: "Harangi Jaguars (23MIP10125)",
-        runnerUpNames: "Divyanshi Shrivastava",
-        runnerUpHouseAndReg: "Orsang Leopards (24BAI10822)",
-      },
-      {
-        id: "p1-11",
-        category: "Carrom",
-        event: "Carrom",
-        winnerNames: "Arjun Mishra",
-        winnerHouseAndReg: "Ken Cheetahs (25BCY10063)",
-        runnerUpNames: "Priyansh Kumar",
-        runnerUpHouseAndReg: "Ken Cheetahs (26BCE11086)",
-      },
-      {
-        id: "p1-12",
-        category: "FIFA",
-        event: "FIFA",
-        winnerNames: "Sankalp Sarthak",
-        winnerHouseAndReg: "Ken Cheetahs (26BCE10974)",
-        runnerUpNames: "Abhishek Tandan",
-        runnerUpHouseAndReg: "Harangi Jaguars (25BHI10097)",
-      },
-      {
-        id: "p1-13",
-        category: "Free Fire",
-        event: "Free Fire",
-        winnerNames: "TEAM MAHAKAL",
-        winnerHouseAndReg: "Kabini Lynx • 4 Players",
-        runnerUpNames: "ADS SQUARE",
-        runnerUpHouseAndReg: "Ken Cheetahs • 4 Players",
-        winnerRoster: [
-          "Prashant Taparia (25BCE11043)",
-          "Anany Dubey (26BAI10492)",
-          "Abhijeet Pathak (26MEI10044)",
-          "Sunny Kr Yadav (25BCE11132)",
-        ],
-        runnerUpRoster: [
-          "Ayushman Dwivedi (24BCY10055)",
-          "Shorya Pratap Singh (24BCY10298)",
-          "Dipanshu (24BAI10731)",
-          "Saumya Bari (25MIM10064)",
-        ],
-      },
-      {
-        id: "p1-14",
-        category: "BGMI",
-        event: "BGMI",
-        winnerNames: "TEAM BILLU",
-        winnerHouseAndReg: "Orsang Leopards • 4 Players",
-        runnerUpNames: "4STRONGMEN",
-        runnerUpHouseAndReg: "Arkavati Lions • 4 Players",
-        winnerRoster: [
-          "Shreyansh Singh (24BSA10072)",
-          "Pratham Singh (24BCG10084)",
-          "Aditya Anand (24BAI10855)",
-          "Manmeet Walmik Sonawane (24BAI10180)",
-        ],
-        runnerUpRoster: [
-          "Naman (26BAI10792)",
-          "Himanshu (26BAI10025)",
-          "Rahul (25MIP10165)",
-          "Harsh (26BAI10893)",
-        ],
-      },
-      {
-        id: "p1-15",
-        category: "Valorant",
-        event: "Valorant",
-        winnerNames: "Team OpTic",
-        winnerHouseAndReg: "Kabini Lynx • 5 Players",
-        runnerUpNames: "Team Kaizen",
-        runnerUpHouseAndReg: "Orsang Leopards • 5 Players",
-        winnerRoster: [
-          "Humaid Idris Khan (25BCE10959)",
-          "Suyash Singh (25BCE10642)",
-          "Tanmay Sharda (25BAI11394)",
-          "Swapnil Basu (25BHI10098)",
-          "Abhra Banerjee (25BCY10118)",
-        ],
-        runnerUpRoster: [
-          "Manmeet Walmik Sonawane (24BAI10180)",
-          "Sajal Saxena (24BOE10045)",
-          "Pratham Singh (24BCG10084)",
-          "Aryan Singh (24BAS10059)",
-          "Varun Batta (25MEI10094)",
-        ],
-      },
-      {
-        id: "p1-16",
-        category: "Gully Cricket",
-        event: "Gully Cricket Boys",
-        winnerNames: "HPL-4",
-        winnerHouseAndReg: "Tons Tigers • 7 Players",
-        runnerUpNames: "Pirates",
-        runnerUpHouseAndReg: "Tons Tigers • 7 Players",
-        winnerRoster: [
-          "Piyush Kumar (23BCE10572)",
-          "Achintya Raj (23BCE10440)",
-          "Adarsh Mishra (23BCE10246)",
-          "Arsh Baktoo (23BCE10430)",
-          "Arnav Tripathi (23BAI10763)",
-          "Anshul Patidar (23BAI10709)",
-          "Aman Pal (23BSA10007)",
-        ],
-        runnerUpRoster: [
-          "Shaan Agarwal (25BAI10436)",
-          "Satyam Kumar (25BAI10428)",
-          "Hardik (25BCE10576)",
-          "Devesh Katneshwarkar (25BAI10381)",
-          "Mayank Verma (25BAI10369)",
-          "Anshuman Mudgal (25BAI10720)",
-          "Aryan Tiwari (25BAI11127)",
-        ],
-      },
-      {
-        id: "p1-17",
-        category: "Gully Cricket",
-        event: "Gully Cricket Girls",
-        winnerNames: "Orsang Leopards Squad",
-        winnerHouseAndReg: "Orsang Leopards • 5 Players",
-        runnerUpNames: "Harangi Jaguars Squad",
-        runnerUpHouseAndReg: "Harangi Jaguars • 7 Players",
-        winnerRoster: [
-          "Reg 25BCE11037",
-          "Singh Bhumija Lalitkumar (24BCE11200)",
-          "Kavya Rajesh Jangawar (24BOE10010)",
-          "Shreya Singh (26BCE11161)",
-          "Raghavi Gupta (26BCE11218)",
-        ],
-        runnerUpRoster: [
-          "Reg 25BAI11251",
-          "Surya Munda (26BAI10663)",
-          "Riya Maheshwari (26BAI11062)",
-          "Monika Gujjar (26BAI10697)",
-          "Raol Divyaba Pruthvirajsinh (26BAI10145)",
-          "Amisha Patel (26BCE10105)",
-          "Anushka Dubey (25BCE11387)",
-        ],
-      },
-      {
-        id: "p1-18",
-        category: "Basketball",
-        event: "Basketball Boys",
-        winnerNames: "Kabini Lynx Squad",
-        winnerHouseAndReg: "Kabini Lynx • 7 Players",
-        runnerUpNames: "Shimsha Panthers Squad",
-        runnerUpHouseAndReg: "Shimsha Panthers • 7 Players",
-        winnerRoster: [
-          "Reg 25MIM10243",
-          "Shreyas Kumar (26BCE10531)",
-          "Shiv Pratap Singh (24MEI10137)",
-          "Aryan Gupta (25BAI11516)",
-          "Vikas Kumar Singh (23BCY10306)",
-          "Aditya (26BCE10193)",
-          "Sanket Dubey (26MEI10077)",
-        ],
-        runnerUpRoster: [
-          "Reg 26BCE11041",
-          "Parth Malguri (25BCE10325)",
-          "Pranay Singh (24BAI10856)",
-          "Divyansh Kothari (23MIP10091)",
-          "Hardik P Aradhya (26MIB10005)",
-          "Hirdyansh Garg (24BCY10157)",
-          "Vaibhav Tyagi (26BCE10325)",
-        ],
-      },
-      {
-        id: "p1-19",
-        category: "Basketball",
-        event: "Basketball Girls",
-        winnerNames: "Shimsha Panthers Squad",
-        winnerHouseAndReg: "Shimsha Panthers • 4 Players",
-        runnerUpNames: "Harangi Jaguars Squad",
-        runnerUpHouseAndReg: "Harangi Jaguars • 3 Players",
-        winnerRoster: [
-          "Reg 25BCE10703",
-          "Srishti (25BAI10321)",
-          "Aadya Sharma (25BCE11123)",
-          "Anubha Sharma (25BCE11044)",
-        ],
-        runnerUpRoster: [
-          "Reg 25BCE10048",
-          "Varnika Banerjee (24BCY10084)",
-          "Nishita (24BAS10373)",
-        ],
-      },
-      {
-        id: "p1-20",
-        category: "Mini Soccer",
-        event: "Mini Soccer Girls",
-        winnerNames: "Harangi Jaguars Squad",
-        winnerHouseAndReg: "Harangi Jaguars • 6 Players",
-        runnerUpNames: "Arkavati Lions Squad",
-        runnerUpHouseAndReg: "Arkavati Lions • 5 Players",
-        winnerRoster: [
-          "Reg 25BAI10681",
-          "Riya Maheshwari (26BAI11062)",
-          "Surya Munda (26BAI10663)",
-          "Rehab Hussain (25BSA10162)",
-          "Nidhi Bhati (26BAI10735)",
-          "Deshna Jain (24BCY10158)",
-        ],
-        runnerUpRoster: [
-          "Reg 24BEY10009",
-          "Adrija Panja (25BCY10029)",
-          "Sanvi Ghulhane (25BAI11547)",
-          "Nandini Basu (25BEC10042)",
-          "Doorva Malik (26BHI10012)",
-        ],
-      },
-      {
-        id: "p1-21",
-        category: "Mini Soccer",
-        event: "Mini Soccer Boys",
-        winnerNames: "Team Rocket",
-        winnerHouseAndReg: "Tons Tigers • 6 Players",
-        runnerUpNames: "Shadow Crest",
-        runnerUpHouseAndReg: "Tons Tigers • 6 Players",
-        winnerRoster: [
-          "Samarath Verma (24BEC10034)",
-          "Makarand Rajeev Buddhe (24BAC10053)",
-          "Shivansh Tewari (24BAI10112)",
-          "Meet Prashant Vichare (24BCY10406)",
-          "Manan Mukhopadhyay (24BAI10158)",
-          "Siddharth Mahapatra (24BME10016)",
-        ],
-        runnerUpRoster: [
-          "Vikalp Joshi (23BAI10316)",
-          "Arsh Baktoo (23BCE10430)",
-          "Nidhish Jakhar (24BEC10107)",
-          "Kumar Hariom (24BAI10615)",
-          "Joyjeet (24BCE10622)",
-          "Kamal Laxman Balwani (23BAI10635)",
-        ],
-      },
-    ] as PhaseResult[],
+
   },
 
   announcements: {
@@ -664,8 +302,7 @@ export const hplData = {
     subtitle: "Sign up your hostel squad before registrations close [Placeholder]",
     ctaLabel: "Register Now",
     ctaHref: "#contact",
-    bannerImage:
-      "https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=1800&q=85",
+    bannerImage: "/images/registration-banner.webp",
     bannerImageAlt:
       "Athlete preparing under stadium lights for HPL registration banner",
     stats: [
@@ -675,57 +312,6 @@ export const hplData = {
     ],
   },
 
-  gallery: {
-    title: "HPL GALLERY",
-    subtitle:
-      "Moments from the turf, courts, and esports arena. Click any frame to inspect full screen. [Stock placeholders — swap with /assets]",
-    photos: [
-      {
-        id: "gal-1",
-        src: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1000&q=80",
-        alt: "Football match under bright floodlights",
-        caption: "Floodlit Football Derby [Placeholder Caption]",
-        sport: "Football",
-        tall: true,
-      },
-      {
-        id: "gal-2",
-        src: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1000&q=80",
-        alt: "Packed sports stadium atmosphere",
-        caption: "Opening Night Crowd [Placeholder Caption]",
-        sport: "Opening Ceremony",
-      },
-      {
-        id: "gal-3",
-        src: "https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=1000&q=80",
-        alt: "Basketball game action on court",
-        caption: "Basketball Semi-Finals [Placeholder Caption]",
-        sport: "Basketball",
-      },
-      {
-        id: "gal-4",
-        src: "https://images.unsplash.com/photo-1593766827228-8737b4534aa6?auto=format&fit=crop&w=1000&q=80",
-        alt: "Cricket batsman playing a drive",
-        caption: "Phase 1 Cricket Thriller [Placeholder Caption]",
-        sport: "Cricket",
-        tall: true,
-      },
-      {
-        id: "gal-5",
-        src: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1000&q=80",
-        alt: "Competitive gaming tournament setup",
-        caption: "Esports LAN Finals [Placeholder Caption]",
-        sport: "Esports",
-      },
-      {
-        id: "gal-6",
-        src: "https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1000&q=80",
-        alt: "Relay track athletes racing",
-        caption: "Track & Field Finals [Placeholder Caption]",
-        sport: "Athletics",
-      },
-    ] as GalleryPhoto[],
-  },
 
   leaders: {
     title: "OUR LEADERS",
@@ -744,7 +330,7 @@ export const hplData = {
         bio: "Founder of Vellore Engineering College in 1984 and visionary leader behind the transformation of VIT into a globally recognized institution for education, innovation, research, and student excellence.",
         group: "leadership",
         featured: true,
-        photo: "/images/leaders/dr-g-viswanathan.jpg",
+        photo: "/images/leaders/dr-g-viswanathan.webp",
       },
       {
         id: "dr-sankar-viswanathan",
@@ -755,7 +341,7 @@ export const hplData = {
         tagline: "Driving global VIT collaborations.",
         bio: "Leading international academic collaborations, innovation-driven education systems, and strategic development initiatives across VIT institutions.",
         group: "leadership",
-        photo: "/images/leaders/dr-sankar-viswanathan.jpg",
+        photo: "/images/leaders/dr-sankar-viswanathan.webp",
       },
       {
         id: "ms-kadhambari-viswanathan",
@@ -766,7 +352,7 @@ export const hplData = {
         tagline: "Advancing next-gen VIT leadership.",
         bio: "Advancing next-generation educational leadership and strengthening the global academic and research ecosystem established at VIT.",
         group: "leadership",
-        photo: "/images/leaders/ms-kadhambari-viswanathan.jpg",
+        photo: "/images/leaders/ms-kadhambari-viswanathan.webp",
       },
       {
         id: "prof-satish-kumar-modh",
@@ -777,7 +363,7 @@ export const hplData = {
         tagline: "Guiding strategy and growth.",
         bio: "Academic leader with extensive experience in university administration, institutional strategy, management education, and organizational transformation.",
         group: "leadership",
-        photo: "/images/leaders/prof-satish-kumar-modh.jpg",
+        photo: "/images/leaders/prof-satish-kumar-modh.webp",
       },
       {
         id: "prof-t-b-sridharan",
@@ -788,7 +374,7 @@ export const hplData = {
         tagline: "Leading research and operations.",
         bio: "Research scholar and academic administrator with expertise in biological sciences, research development, institutional operations, and academic leadership.",
         group: "leadership",
-        photo: "/images/leaders/prof-t-b-sridharan.jpg",
+        photo: "/images/leaders/prof-t-b-sridharan.webp",
       },
       {
         id: "dr-gyaan-prakash",
@@ -799,7 +385,7 @@ export const hplData = {
         tagline: "Overseeing governance and admin.",
         bio: "Senior administrative professional with extensive expertise in human resource management, legal administration, institutional governance, and university operations.",
         group: "leadership",
-        photo: "/images/leaders/dr-gyaan-prakash.jpg",
+        photo: "/images/leaders/dr-gyaan-prakash.webp",
       },
       {
         id: "dr-prabakar-s",
@@ -810,7 +396,7 @@ export const hplData = {
         tagline: "Leading hostel welfare and policy.",
         bio: "Leading the Hostel Administrative Council with authority over hostel governance, policy direction, student welfare, and coordination between residential services and university administration.",
         group: "leadership",
-        photo: "/images/leaders/dr-prabakar-s.jpg",
+        photo: "/images/leaders/dr-prabakar-s.webp",
       },
       {
         id: "dr-jastin-samuel-r",
@@ -821,7 +407,7 @@ export const hplData = {
         tagline: "Coordinating hostel operations.",
         bio: "Supervising hostel administration coordination, institutional activity governance, and operational support systems across all hostels.",
         group: "hac",
-        photo: "/images/leaders/dr-jastin-samuel-r.jpg",
+        photo: "/images/leaders/dr-jastin-samuel-r.webp",
       },
       {
         id: "dr-neha-choubey",
@@ -832,7 +418,7 @@ export const hplData = {
         tagline: "Supporting student hostel life.",
         bio: "Supporting student activity management, hostel governance, academic coordination, and institutional supervision for all hostels.",
         group: "hac",
-        photo: "/images/leaders/dr-neha-choubey.jpg",
+        photo: "/images/leaders/dr-neha-choubey.webp",
       },
       {
         id: "dr-poonkuntran-s",
@@ -843,7 +429,7 @@ export const hplData = {
         tagline: "Supporting council policy review.",
         bio: "Appointed as an observer for the Hostel Administrative Council, supporting governance review, policy oversight, and coordination between university and hostel administration.",
         group: "hac",
-        photo: "/images/leaders/dr-poonkuntran-s.jpg",
+        photo: "/images/leaders/dr-poonkuntran-s.webp",
       },
       {
         id: "dr-anant-kant-shukla",
@@ -854,7 +440,7 @@ export const hplData = {
         tagline: "Overseeing hostel welfare policy.",
         bio: "Appointed as an observer for the Hostel Administrative Council, contributing to oversight of student welfare, hostel policy, and council coordination.",
         group: "hac",
-        photo: "/images/leaders/dr-anant-kant-shukla.jpg",
+        photo: "/images/leaders/dr-anant-kant-shukla.webp",
       },
       {
         id: "dr-abhishek-israel",
@@ -865,50 +451,11 @@ export const hplData = {
         tagline: "Mentoring HPL tournament delivery.",
         bio: "Supervising the complete operational framework of Hostel Premier League, including leadership coordination, championship execution, sports discipline systems, tournament governance, and large-scale event management standards.",
         group: "hac",
-        photo: "/images/leaders/dr-abhishek-israel.jpg",
+        photo: "/images/leaders/dr-abhishek-israel.webp",
       },
     ] as LeaderMember[],
   },
 
-  team: {
-    title: "OUR TEAM",
-    subtitle:
-      "The student organizers, leads, and coordinators powering Hostel Premier League at VIT Bhopal. [Placeholder roster — swap from content.md]",
-    members: [
-      {
-        id: "tm-1",
-        name: "[Convener Name]",
-        role: "League Convener • [Placeholder]",
-        photo:
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80",
-        alt: "Portrait of HPL League Convener placeholder",
-      },
-      {
-        id: "tm-2",
-        name: "[Tech Lead Name]",
-        role: "Tech & Web Lead • [Placeholder]",
-        photo:
-          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=80",
-        alt: "Portrait of HPL Tech Lead placeholder",
-      },
-      {
-        id: "tm-3",
-        name: "[Sports Head Name]",
-        role: "Sports Operations • [Placeholder]",
-        photo:
-          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80",
-        alt: "Portrait of HPL Sports Operations Lead placeholder",
-      },
-      {
-        id: "tm-4",
-        name: "[Media Lead Name]",
-        role: "Media & Broadcast • [Placeholder]",
-        photo:
-          "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80",
-        alt: "Portrait of HPL Media Lead placeholder",
-      },
-    ] as TeamMember[],
-  },
 
   contact: {
     heading: "GET IN TOUCH",
@@ -933,25 +480,25 @@ export const hplData = {
       {
         id: "sp-dominos",
         name: "Domino's Pizza",
-        logo: "/images/sponsors/dominos.png",
+        logo: "/images/sponsors/dominos.webp",
         alt: "Domino's Pizza official sponsor logo",
       },
       {
         id: "sp-belgian-waffle",
         name: "The Belgian Waffle Co.",
-        logo: "/images/sponsors/belgian-waffle.png",
+        logo: "/images/sponsors/belgian-waffle.webp",
         alt: "The Belgian Waffle Co. official sponsor logo",
       },
       {
         id: "sp-baskin-robbins",
         name: "Baskin Robbins",
-        logo: "/images/sponsors/baskin-robbins.png",
+        logo: "/images/sponsors/baskin-robbins.webp",
         alt: "Baskin Robbins official sponsor logo",
       },
       {
         id: "sp-sanjay-juice",
         name: "Sanjay Juice Centre",
-        logo: "/images/sponsors/sanjay-juice.png",
+        logo: "/images/sponsors/sanjay-juice.webp",
         alt: "Sanjay Juice Centre (SKC Fruit Company) official sponsor logo",
       },
     ],
