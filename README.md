@@ -3,7 +3,7 @@
 Official web platform for **Hostel Premier League (HPL)** at **VIT Bhopal University** — the inter-hostel sports and esports championship uniting seven River Houses across multi-phase athletic, racquet, court, strength, and gaming competitions.
 
 Live Match Center: [hpl-match-center-jc6z.onrender.com](https://hpl-match-center-jc6z.onrender.com/)  
-Website: [www.hplvitbhopal.site](hpl-vitbhopalnew.vercel.app/)
+Website: [https://hpl-vitbhopalnew.vercel.app/](https://hpl-vitbhopalnew.vercel.app/)
 
 ---
 
@@ -91,7 +91,7 @@ hpl-vitbhopal/
    ```bash
    npm run dev
    ```
-   Open [hpl-vitbhopalnew.vercel.app/) in your browser.
+   Open [https://hpl-vitbhopalnew.vercel.app/) in your browser.
 
 3. **Build for production**:
    ```bash
